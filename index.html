@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Money Tracker</title>
-<meta name="claude:search" content="A private personal money tracker for income, expenses, savings and balance. Works in Bangla, English, Hindi and Urdu, with wallets, monthly budgets, backup and a printable monthly statement. Similar to an expense tracker or budgeting app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Private, offline-friendly personal money tracker. Data stays in your browser.">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
@@ -65,6 +64,21 @@ label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 .days span{border-radius:99px}.btn.s{white-space:normal;text-align:center}
 .chip.sug{border-style:dashed;color:var(--mute)}
 nav .t{min-width:0;padding:5px 2px;font-size:11px;line-height:1.2}nav .t small{display:block;font-size:10px;opacity:.8}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.gh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.gi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--savbg);flex:none}
+.av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0f766e,#2f5bea);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;position:relative;overflow:hidden;flex:none}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.soc{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.soc svg{width:30px;height:30px;flex:none}
+.chat{max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}.msg{padding:8px 12px;border-radius:14px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:var(--sav);color:#fff}.msg.b{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.ic{width:1.2em;height:1.2em;flex:none;vertical-align:-.24em}
+[dir=rtl] .ic.flip{transform:scaleX(-1)}
+nav .t .ic{width:22px;height:22px;display:block;margin:0 auto 2px}
+.fab .ic{width:26px;height:26px;vertical-align:middle}
+.gi{color:var(--sav)}.gi .ic{width:18px;height:18px}
+.x .ic{width:1.15em;height:1.15em;vertical-align:middle}
+.btn .ic,.chip .ic{margin-inline-end:4px}
+.badge .ic{margin-inline-end:3px}.b-tag{background:var(--savbg);color:var(--sav)}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lk a,.lk button{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-size:13px;background:var(--card)}.lk svg{width:18px;height:18px}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.noprint,#toast,.ov,header,#app>*:not(#rc){display:none!important}html,body{background:#fff!important;padding:0!important}main{padding:0!important;max-width:none!important}#rc{border:0!important;margin:0!important}}
 </style>
 <style id="rcss"></style>
@@ -113,7 +127,7 @@ imported:['Imported','ইমপোর্ট হয়েছে','इम्पो
 _priv:['Your data stays in this browser on this device (local storage). There is no server, account, bank link, PIN or OTP. Clearing browser data erases it, so download a backup regularly.','আপনার তথ্য শুধু এই ডিভাইসের ব্রাউজারে থাকে। কোনো সার্ভার, অ্যাকাউন্ট, ব্যাংক সংযোগ, পিন বা ওটিপি নেই। ব্রাউজার ডেটা মুছলে সব হারাবে, তাই নিয়মিত ব্যাকআপ নিন।','आपका डेटा सिर्फ़ इसी डिवाइस के ब्राउज़र में रहता है। कोई सर्वर, अकाउंट, बैंक लिंक, पिन या ओटीपी नहीं है। ब्राउज़र डेटा हटाने पर सब मिट जाएगा, इसलिए नियमित बैकअप लें।','آپ کا ڈیٹا صرف اسی ڈیوائس کے براؤزر میں رہتا ہے۔ کوئی سرور، اکاؤنٹ، بینک لنک، پن یا او ٹی پی نہیں ہے۔ براؤزر ڈیٹا صاف کرنے سے سب مٹ جائے گا، اس لیے باقاعدگی سے بیک اپ لیں۔'],
 _remind:['Time to back up your data (Settings → Backup).','ব্যাকআপ নেওয়ার সময় হয়েছে (সেটিংস → ব্যাকআপ)।','बैकअप लेने का समय है (सेटिंग्स → बैकअप)।','بیک اپ لینے کا وقت ہے (ترتیبات ← بیک اپ)۔'],
 _tpl:['A template holds sources, categories and budgets only, never transactions.','টেমপ্লেটে শুধু উৎস, ধরন ও বাজেট থাকে, লেনদেন নয়।','टेम्पलेट में सिर्फ़ स्रोत, श्रेणियाँ और बजट होते हैं, लेन-देन नहीं।','ٹیمپلیٹ میں صرف ذرائع، زمرے اور بجٹ ہوتے ہیں، لین دین نہیں۔'],
-_pdf:['To save a PDF, use this artifact’s Export → PDF.','PDF সংরক্ষণ করতে এই আর্টিফ্যাক্টের Export → PDF ব্যবহার করুন।','PDF सहेजने के लिए इस आर्टिफ़ैक्ट का Export → PDF उपयोग करें।','PDF محفوظ کرنے کے لیے اس آرٹیفیکٹ کا Export → PDF استعمال کریں۔'],
+_pdf:['PDF opens the print dialog. Choose “Save as PDF”.','PDF প্রিন্ট ডায়ালগ খুলবে। “Save as PDF” বেছে নিন।','PDF प्रिंट डायलॉग खोलेगा। “Save as PDF” चुनें।','PDF پرنٹ ڈائیلاگ کھولے گا۔ “Save as PDF” منتخب کریں۔'],
 _pngFail:['Photo export was blocked by this browser. Use Download PDF, or take a screenshot.','এই ব্রাউজারে ছবি এক্সপোর্ট আটকে গেছে। PDF নিন বা স্ক্রিনশট নিন।','इस ब्राउज़र में फ़ोटो एक्सपोर्ट रुक गया। PDF लें या स्क्रीनशॉट लें।','اس براؤزر میں تصویر ایکسپورٹ بلاک ہو گئی۔ PDF لیں یا اسکرین شاٹ لیں۔'],
 _demoB:['Demo data is loaded (sample entries). Reset to start with your own.','ডেমো ডেটা লোড করা আছে (নমুনা)। নিজের তথ্য শুরু করতে রিসেট করুন।','डेमो डेटा लोड है (नमूना)। अपना डेटा शुरू करने के लिए रीसेट करें।','ڈیمو ڈیٹا لوڈ ہے (نمونہ)۔ اپنا ڈیٹا شروع کرنے کے لیے ری سیٹ کریں۔'],
 _reset:['Delete ALL data on this device? Download a backup first.','এই ডিভাইসের সব তথ্য মুছবেন? আগে ব্যাকআপ নিন।','इस डिवाइस का सारा डेटा हटाएँ? पहले बैकअप लें।','اس ڈیوائس کا سارا ڈیٹا حذف کریں؟ پہلے بیک اپ لیں۔'],
@@ -128,14 +142,74 @@ s_self:['Self income / Own earning','নিজের আয়','खुद क�
 quick:['Quick add','দ্রুত যোগ','त्वरित जोड़ें','فوری شامل کریں'],newSrcPh:['Or type a new source','অথবা নতুন উৎসের নাম লিখুন','या नया स्रोत लिखें','یا نیا ذریعہ لکھیں'],
 tab:['Open printable receipt in new tab','প্রিন্টযোগ্য রসিদ নতুন ট্যাবে খুলুন','प्रिंट योग्य रसीद नए टैब में खोलें','قابلِ پرنٹ رسید نئے ٹیب میں کھولیں'],
 _printHint:['If no print window appeared, use “Open printable receipt in new tab”.','প্রিন্ট উইন্ডো না এলে “প্রিন্টযোগ্য রসিদ নতুন ট্যাবে খুলুন” ব্যবহার করুন।','प्रिंट विंडो न खुले तो “प्रिंट योग्य रसीद नए टैब में खोलें” चुनें।','اگر پرنٹ ونڈو نہ کھلے تو “قابلِ پرنٹ رسید نئے ٹیب میں کھولیں” استعمال کریں۔'],
+profile:['Profile','প্রোফাইল','प्रोफ़ाइल','پروفائل'],langrtl:['Language & RTL','ভাষা ও RTL','भाषा और RTL','زبان اور RTL'],rcpt:['Receipt mode','রসিদ মোড','रसीद मोड','رسید موڈ'],one:['1-page','১ পৃষ্ঠা','1 पेज','1 صفحہ'],full:['Full','পূর্ণ','पूरा','مکمل'],
+showAll:['Show all entries','সব এন্ট্রি দেখান','सभी एंट्री दिखाएँ','تمام اندراجات دکھائیں'],latest8:['Latest 8 only','শুধু সর্বশেষ ৮টি','सिर्फ़ ताज़ा 8','صرف تازہ 8'],more:['more','আরও','और','مزید'],
+assistant:['Smart Assistant','স্মার্ট সহকারী','स्मार्ट सहायक','سمارٹ اسسٹنٹ'],about:['About the creator','নির্মাতা সম্পর্কে','निर्माता के बारे में','تخلیق کار کے بارے میں'],student:['Bangladeshi student','বাংলাদেশি শিক্ষার্থী','बांग्लादेशी छात्र','بنگلہ دیشی طالب علم'],
+tags:['Intent (optional)','উদ্দেশ্য (ঐচ্ছিক)','इरादा (वैकल्पिक)','مقصد (اختیاری)'],tagE:['Essential','প্রয়োজনীয়','ज़रूरी','ضروری'],tagT:['Treat','শখ/ট্রিট','ट्रीट','ٹریٹ'],tagS:['Study','পড়াশোনা','पढ़ाई','تعلیم'],
+streak:['day streak','দিনের ধারা','दिन की स्ट्रीक','دن کا سلسلہ'],
+_credit:['Made by Mohammad Monirul Islam · Bangladeshi student','তৈরি: Mohammad Monirul Islam · বাংলাদেশি শিক্ষার্থী','निर्माता: Mohammad Monirul Islam · बांग्लादेशी छात्र','تیار کنندہ: Mohammad Monirul Islam · بنگلہ دیشی طالب علم'],
+_rtlNote:['Choosing Urdu switches the whole app to right-to-left. Numbers and amounts stay left-to-right.','উর্দু বেছে নিলে পুরো অ্যাপ ডান-থেকে-বামে হয়। সংখ্যা ও টাকার অঙ্ক বাম-থেকে-ডানে থাকে।','उर्दू चुनने पर पूरा ऐप दाएँ-से-बाएँ हो जाता है। संख्याएँ बाएँ-से-दाएँ रहती हैं।','اردو منتخب کرنے سے پوری ایپ دائیں سے بائیں ہو جاتی ہے۔ اعداد بائیں سے دائیں رہتے ہیں۔'],
+_insTop:['Top spend this month: {c} ({p}%).','এই মাসে সবচেয়ে বেশি খরচ: {c} ({p}%)।','इस महीने सबसे ज़्यादा खर्च: {c} ({p}%)।','اس ماہ سب سے زیادہ خرچ: {c} ({p}%)۔'],
+_insUp:['{p}% more than last month.','গত মাসের চেয়ে {p}% বেশি।','पिछले महीने से {p}% ज़्यादा।','پچھلے مہینے سے {p}% زیادہ۔'],_insDown:['{p}% less than last month.','গত মাসের চেয়ে {p}% কম।','पिछले महीने से {p}% कम।','پچھلے مہینے سے {p}% کم۔'],
+_a_done:['Done ✓','হয়ে গেছে ✓','हो गया ✓','ہو گیا ✓'],a_none:['No entries yet.','এখনো কোনো এন্ট্রি নেই।','अभी कोई एंट्री नहीं।','ابھی کوئی اندراج نہیں۔'],asPh:['Type a command…','কমান্ড লিখুন…','कमांड लिखें…','کمانڈ لکھیں…'],
+copyPrompt:['Copy prompt for code changes','কোড পরিবর্তনের জন্য প্রম্পট কপি করুন','कोड बदलाव के लिए प्रॉम्प्ट कॉपी करें','کوڈ تبدیلی کے لیے پرامپٹ کاپی کریں'],
+_a_hello:['Hi! Type a command, e.g. “dark mode”, “language Hindi”, “budget breakfast 1200”, “show breakfast”, “backup”. Type “help” for more.','হাই! একটি কমান্ড লিখুন, যেমন “dark mode”, “ভাষা হিন্দি”, “budget breakfast 1200”, “show breakfast”, “backup”। আরও জানতে “help” লিখুন।','नमस्ते! कमांड लिखें, जैसे “dark mode”, “भाषा हिन्दी”, “budget breakfast 1200”, “show breakfast”, “backup”। और जानने के लिए “help” लिखें।','سلام! کوئی کمانڈ لکھیں، مثلاً “dark mode”، “زبان اردو”، “budget breakfast 1200”، “show breakfast”، “backup”۔ مزید کے لیے “help” لکھیں۔'],
+_a_help:['Try:\n• spent 100 on breakfast · আজ ১০০ টাকা খরচ\n• received 500 from mother\n• show breakfast · search rickshaw · clear filters\n• budget 5000 · budget breakfast 1200 · daily breakfast 100\n• dark / light · language hindi · currency ₹\n• note … (edits the latest entry)\n• receipt 1 page · show all entries\n• backup · template\n• who made this? · features · benefits','চেষ্টা করুন:\n• আজ ১০০ টাকা খরচ করেছি · spent 100 on breakfast\n• আম্মু দিয়েছে ৫০০ টাকা\n• show breakfast · search rickshaw · clear filters\n• budget 5000 · budget breakfast 1200 · daily breakfast 100\n• dark / light · ভাষা হিন্দি · currency ₹\n• নোট … (সর্বশেষ এন্ট্রির নোট)\n• receipt 1 page · show all entries\n• backup · template\n• কে বানিয়েছে? · ফিচার · সুবিধা','आज़माएँ:\n• spent 100 on breakfast\n• received 500 from mother\n• show breakfast · search rickshaw · clear filters\n• budget 5000 · budget breakfast 1200 · daily breakfast 100\n• dark / light · भाषा हिन्दी · currency ₹\n• note … (ताज़ा एंट्री का नोट)\n• receipt 1 page · show all entries\n• backup · template\n• किसने बनाया? · सुविधाएँ · फायदे','آزمائیں:\n• spent 100 on breakfast\n• received 500 from mother\n• show breakfast · search rickshaw · clear filters\n• budget 5000 · budget breakfast 1200 · daily breakfast 100\n• dark / light · زبان اردو · currency ₹\n• note … (تازہ اندراج کا نوٹ)\n• receipt 1 page · show all entries\n• backup · template\n• کس نے بنایا؟ · خصوصیات · فائدے'],
+_a_unk:['I didn’t catch that. Type “help” to see what I can do.','বুঝতে পারিনি। কী কী করতে পারি দেখতে “help” লিখুন।','समझ नहीं आया। मैं क्या कर सकता हूँ, यह देखने के लिए “help” लिखें।','سمجھ نہیں آیا۔ میں کیا کر سکتا ہوں، دیکھنے کے لیے “help” لکھیں۔'],
+_a_unkCode:['That sounds like a code change. Tap “Copy prompt for code changes” below and paste it into your AI coding tool.','এটা কোড পরিবর্তনের মতো। নিচের “কোড পরিবর্তনের জন্য প্রম্পট কপি করুন” চেপে আপনার AI টুলে পেস্ট করুন।','यह कोड बदलाव जैसा है। नीचे “कोड बदलाव के लिए प्रॉम्प्ट कॉपी करें” दबाकर अपने AI टूल में पेस्ट करें।','یہ کوڈ تبدیلی لگتی ہے۔ نیچے “کوڈ تبدیلی کے لیے پرامپٹ کاپی کریں” دبا کر اپنے AI ٹول میں پیسٹ کریں۔'],
+_a_needcat:['Which category? e.g. “daily breakfast 100”.','কোন ধরন? যেমন “daily breakfast 100”।','कौन-सी श्रेणी? जैसे “daily breakfast 100”।','کون سا زمرہ؟ مثلاً “daily breakfast 100”۔'],
+_qa_creator:['This app was created by Mohammad Monirul Islam, a Bangladeshi student. You can reach him on WhatsApp +8801343145082, Facebook, YouTube or LinkedIn (tap the links below).','এই অ্যাপটি তৈরি করেছেন Mohammad Monirul Islam, একজন বাংলাদেশি শিক্ষার্থী। যোগাযোগ: WhatsApp +8801343145082, Facebook, YouTube বা LinkedIn (নিচের লিংকে চাপুন)।','यह ऐप Mohammad Monirul Islam ने बनाया है, जो एक बांग्लादेशी छात्र हैं। संपर्क: WhatsApp +8801343145082, Facebook, YouTube या LinkedIn (नीचे दिए लिंक दबाएँ)।','یہ ایپ Mohammad Monirul Islam نے بنائی ہے، جو ایک بنگلہ دیشی طالب علم ہیں۔ رابطہ: WhatsApp +8801343145082، Facebook، YouTube یا LinkedIn (نیچے دیے لنک دبائیں)۔'],
+_qa_benefits:['• Private: your data stays on your device\n• One clear balance: Income − Expense − Savings\n• Track money by source (Mother, Father, Cash, bKash, own earning…)\n• Monthly budgets and daily targets\n• Bangla, English, Hindi and Urdu, including right-to-left\n• One-page receipt as PDF, PNG or text\n• Free, no account, works offline','• গোপনীয়: আপনার তথ্য শুধু আপনার ডিভাইসে থাকে\n• একটাই পরিষ্কার হিসাব: আয় − খরচ − জমা\n• উৎস অনুযায়ী টাকার হিসাব (আম্মু, আব্বু, নগদ, বিকাশ, নিজের আয়…)\n• মাসিক বাজেট ও দৈনিক লক্ষ্য\n• বাংলা, ইংরেজি, হিন্দি ও উর্দু (ডান-থেকে-বামেও)\n• এক পৃষ্ঠার রসিদ: PDF, PNG বা টেক্সট\n• বিনামূল্যে, অ্যাকাউন্ট লাগে না, অফলাইনেও চলে','• निजी: आपका डेटा सिर्फ़ आपके डिवाइस पर रहता है\n• एक साफ़ हिसाब: आय − खर्च − बचत\n• स्रोत के अनुसार पैसे का हिसाब (माँ, पिताजी, नकद, bKash, खुद की कमाई…)\n• मासिक बजट और दैनिक लक्ष्य\n• बांग्ला, अंग्रेज़ी, हिन्दी और उर्दू (दाएँ-से-बाएँ सहित)\n• एक पेज की रसीद: PDF, PNG या टेक्स्ट\n• मुफ़्त, अकाउंट नहीं चाहिए, ऑफ़लाइन भी चलता है','• نجی: آپ کا ڈیٹا صرف آپ کے ڈیوائس پر رہتا ہے\n• ایک واضح حساب: آمدنی − اخراجات − بچت\n• ذرائع کے مطابق رقم کا حساب (امی، ابو، نقد، bKash، اپنی کمائی…)\n• ماہانہ بجٹ اور یومیہ اہداف\n• بنگلہ، انگریزی، ہندی اور اردو (دائیں سے بائیں سمیت)\n• ایک صفحے کی رسید: PDF، PNG یا ٹیکسٹ\n• مفت، اکاؤنٹ کی ضرورت نہیں، آف لائن بھی چلتی ہے'],
+_qa_features:['Features:\n• Home dashboard: balance, income, expense, savings, today’s spending\n• Log with filters and search\n• Monthly budgets and daily targets\n• Wallets per source, including self income\n• Savings, tags (Essential / Treat / Study), streak and monthly insight\n• One-page monthly receipt (PDF / PNG / text)\n• JSON backup, import and templates\n• 4 languages with RTL, dark / light theme\n• This assistant: try “spent 100 on breakfast”','ফিচার:\n• হোম ড্যাশবোর্ড: অবশিষ্ট টাকা, আয়, খরচ, জমা, আজকের খরচ\n• ফিল্টার ও সার্চসহ লগ\n• মাসিক বাজেট ও দৈনিক লক্ষ্য\n• উৎস অনুযায়ী ওয়ালেট, নিজের আয়সহ\n• জমা, ট্যাগ (প্রয়োজনীয় / ট্রিট / পড়াশোনা), স্ট্রিক ও মাসিক ইনসাইট\n• এক পৃষ্ঠার মাসিক রসিদ (PDF / PNG / টেক্সট)\n• JSON ব্যাকআপ, ইমপোর্ট ও টেমপ্লেট\n• ৪টি ভাষা ও RTL, ডার্ক / লাইট থিম\n• এই সহকারী: লিখুন “আজ ১০০ টাকা নাস্তা খরচ”','सुविधाएँ:\n• होम डैशबोर्ड: शेष राशि, आय, खर्च, बचत, आज का खर्च\n• फ़िल्टर और खोज के साथ लॉग\n• मासिक बजट और दैनिक लक्ष्य\n• स्रोत के अनुसार वॉलेट, खुद की कमाई सहित\n• बचत, टैग (ज़रूरी / ट्रीट / पढ़ाई), स्ट्रीक और मासिक इनसाइट\n• एक पेज की मासिक रसीद (PDF / PNG / टेक्स्ट)\n• JSON बैकअप, इम्पोर्ट और टेम्पलेट\n• 4 भाषाएँ और RTL, डार्क / लाइट थीम\n• यह सहायक: लिखें “spent 100 on breakfast”','خصوصیات:\n• ہوم ڈیش بورڈ: بقیہ رقم، آمدنی، اخراجات، بچت، آج کا خرچ\n• فلٹر اور تلاش کے ساتھ لاگ\n• ماہانہ بجٹ اور یومیہ اہداف\n• ذرائع کے مطابق والٹ، اپنی کمائی سمیت\n• بچت، ٹیگز (ضروری / ٹریٹ / تعلیم)، اسٹریک اور ماہانہ جھلک\n• ایک صفحے کی ماہانہ رسید (PDF / PNG / ٹیکسٹ)\n• JSON بیک اپ، امپورٹ اور ٹیمپلیٹ\n• 4 زبانیں اور RTL، ڈارک / لائٹ تھیم\n• یہ اسسٹنٹ: لکھیں “spent 100 on breakfast”'],
+_a_added:['Added ✓','যোগ হয়েছে ✓','जोड़ा गया ✓','شامل ہو گیا ✓'],todayW:['today','আজ','आज','آج'],yestW:['yesterday','গতকাল','कल','کل'],
+_a_howmuch:['How much? e.g. “spent 100 on breakfast”.','কত টাকা? যেমন “আজ ১০০ টাকা নাস্তা খরচ করেছি”।','कितना? जैसे “spent 100 on breakfast”।','کتنا؟ مثلاً “spent 100 on breakfast”۔'],
+_a_undone:['Undone ✓','ফিরিয়ে নেওয়া হয়েছে ✓','वापस कर दिया ✓','واپس کر دیا ✓'],_a_thx:['You’re welcome!','স্বাগতম!','आपका स्वागत है!','خوش آمدید!'],
+_a_dlok:['Backup downloaded (.json).','ব্যাকআপ ডাউনলোড হয়েছে (.json)।','बैकअप डाउनलोड हुआ (.json)।','بیک اپ ڈاؤن لوڈ ہو گیا (.json)۔'],_a_dlfail:['Download was blocked. Open Settings → Backup and use Copy.','ডাউনলোড আটকে গেছে। সেটিংস → ব্যাকআপ থেকে কপি করুন।','डाउनलोड रुक गया। सेटिंग्स → बैकअप से कॉपी करें।','ڈاؤن لوڈ بلاک ہو گیا۔ ترتیبات ← بیک اپ سے کاپی کریں۔'],
+search:['Search','খুঁজুন','खोजें','تلاش'],
 _popup:['Pop-up blocked. The receipt was downloaded as an .html file: open it and print.','পপ-আপ আটকে গেছে। রসিদ .html ফাইল হিসেবে ডাউনলোড হয়েছে: খুলে প্রিন্ট করুন।','पॉप-अप रुक गया। रसीद .html फ़ाइल के रूप में डाउनलोड हुई: खोलकर प्रिंट करें।','پاپ اپ بلاک ہو گیا۔ رسید .html فائل کے طور پر ڈاؤن لوڈ ہو گئی: کھول کر پرنٹ کریں۔']
 };
 const LI={en:0,bn:1,hi:2,ur:3},LN={bn:'বাংলা',en:'English',hi:'हिन्दी',ur:'اردو'},LOC={en:'en-GB',bn:'bn-BD',hi:'hi-IN',ur:'ur-PK'};
+const TAGS={e:{i:'check',k:'tagE'},t:{i:'gift',k:'tagT'},s:{i:'book',k:'tagS'}};
 const prim=()=>S.langMode==='bi'?'en':S.langMode;
 function t(k){const d=D[k];if(!d)return k;let s=d[LI[prim()]]||d[0];if(S.langMode==='bi'&&k[0]!=='_'){const s2=d[LI[S.lang2]]||d[0];if(s2!==s)s+=' · '+s2}return s}
 
 const t1=k=>{const d=D[k];return d?(d[LI[prim()]]||d[0]):k};
 const tl=k=>{if(S.langMode!=='bi')return esc(t(k));const d=D[k];if(!d)return esc(k);const a=d[0],b=d[LI[S.lang2]]||a;return b===a?esc(a):esc(a)+'<small>'+esc(b)+'</small>'};
+const IP={
+home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+wallet:'<path d="M4 7a2 2 0 0 1 2-2h12v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/>',
+sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.500C14 8.500 13 8 12 8c-1.500 0-2.500.8-2.500 2s1 1.600 2.500 2 2.500.9 2.500 2.100S13.500 16 12 16c-1.100 0-2.100-.5-2.500-1.500M12 6.500V8M12 16v1.500"/>',
+moon:'<path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',
+tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/>',
+archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',
+alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>',
+flask:'<path d="M9 3h6M10 3v6L4.500 19a1.500 1.500 0 0 0 1.300 2.200h12.400A1.500 1.500 0 0 0 19.500 19L14 9V3"/>',
+flame:'<path d="M12 3c1 3.500 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.200.8 2 1.800 2.200C10.500 8 11 5.500 12 3z"/>',
+bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.400-1.600 1-2.100A6 6 0 0 0 12 3z"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+dl:'<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>',
+ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5H5V6h5"/>',
+image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.500"/><path d="M21 16l-5-5-9 9"/>',
+file:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+up:'<path d="M12 19V5M6 11l6-6 6 6"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+chevL:'<path d="M15 5l-7 7 7 7"/>',chevR:'<path d="M9 5l7 7-7 7"/>',
+send:'<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
+undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8"/><path d="M12 8C10 4 6 5 7.500 8M12 8c2-4 6-3 4.500 0"/>',
+book:'<path d="M4 4.500A2.500 2.500 0 0 1 6.500 2H20v17H6.500A2.500 2.500 0 0 0 4 21.500z"/><path d="M4 19.500A2.500 2.500 0 0 1 6.500 17H20"/>'};
+const ic=(n,c)=>`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[n]||''}</svg>`;
 /* ===== helpers ===== */
 const el=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
@@ -160,7 +234,7 @@ const nm=(l,id)=>(l.find(x=>x.id===id)||{name:'—'}).name;
 
 /* ===== state, versioned storage, migration ===== */
 const KEYS={cur:'money_tracker_v3',old:['taka_tracker_v2','taka_tracker_v1']};
-const def=()=>({v:3,name:'',langMode:'en',lang2:'bn',cur:'৳',onboarded:false,demo:false,sources:[],cats:[],budgets:{},daily:{},income:[],expense:[],savings:[],lastSrc:'',lastCat:'',lastBackup:null,theme:''});
+const def=()=>({v:3,name:'',langMode:'en',lang2:'bn',cur:'৳',onboarded:false,demo:false,sources:[],cats:[],budgets:{},daily:{},income:[],expense:[],savings:[],lastSrc:'',lastCat:'',lastBackup:null,theme:'',onePage:true});
 function vd(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const[y,m,d]=s.split('-').map(Number),x=new Date(y,m-1,d);return x.getFullYear()===y&&x.getMonth()===m-1&&x.getDate()===d}
 /* strict validation + whitelist sanitising: returns {e:[errors]} or {c:cleanState} */
 function parse(o){
@@ -180,16 +254,16 @@ function parse(o){
    if(!vd(x.date))b.push('date');if(!sid.has(x.src))b.push('source');
    if(k==='expense'&&!cid.has(x.cat))b.push('category');
    if(k==='savings'&&x.dir!=='in'&&x.dir!=='out')b.push('dir');
-   if(x.note!=null&&typeof x.note!=='string')b.push('note')}
+   if(x.note!=null&&typeof x.note!=='string')b.push('note');if(x.tag!=null&&!TAGS[x.tag])b.push('tag')}
   if(b.length){e.push(k+' #'+(i+1)+': '+b.join(', '));return null}
   ids.add(x.id);const r={id:x.id,date:x.date,amount:r2(x.amount),src:x.src,note:(x.note||'').slice(0,200)};
-  if(k==='expense')r.cat=x.cat;if(k==='savings')r.dir=x.dir;return r}).filter(Boolean);
+  if(k==='expense'){r.cat=x.cat;if(x.tag)r.tag=x.tag}if(k==='savings')r.dir=x.dir;return r}).filter(Boolean);
  C.income=tx('income');C.expense=tx('expense');C.savings=tx('savings');
  if(o2.budgets!=null){if(typeof o2.budgets!=='object'||Array.isArray(o2.budgets))e.push('budgets invalid');else for(const[m,b]of Object.entries(o2.budgets)){
   if(!/^\d{4}-\d{2}$/.test(m)||!b||typeof b!=='object'||!(b.total>=0)||!isFinite(b.total)){e.push('budget '+m);continue}
   const cs={};for(const[c,v]of Object.entries(b.cats||{})){if(cid.has(c)&&v>0&&isFinite(v))cs[c]=v;else e.push('budget '+m+' category')}C.budgets[m]={total:b.total,cats:cs}}}
  if(o2.daily!=null){if(typeof o2.daily!=='object'||Array.isArray(o2.daily))e.push('daily invalid');else for(const[c,v]of Object.entries(o2.daily)){if(cid.has(c)&&v>0&&isFinite(v))C.daily[c]=v;else e.push('daily '+c)}}
- if(typeof o2.name==='string')C.name=o2.name.slice(0,40);
+ if(typeof o2.name==='string')C.name=o2.name.slice(0,40);if(typeof o2.onePage==='boolean')C.onePage=o2.onePage;
  if(['bn','en','hi','ur','bi'].includes(o2.langMode))C.langMode=o2.langMode;
  if(['bn','hi','ur'].includes(o2.lang2))C.lang2=o2.lang2;
  if(typeof o2.cur==='string'&&o2.cur.length<=4)C.cur=o2.cur;
@@ -209,7 +283,7 @@ if(!S)S=def();
 const save=()=>{try{localStorage.setItem(KEYS.cur,JSON.stringify(S))}catch(e){if(storeOK){storeOK=false;toast('Storage is blocked in this browser: data will not be kept.')}}};
 function applyLang(){const h=document.documentElement;h.lang=prim();h.dir=prim()==='ur'?'rtl':'ltr';document.title=S.name?S.name+' · '+t('app'):t('app');if(S.theme)h.dataset.theme=S.theme;else delete h.dataset.theme}
 
-let view='home',M=today().slice(0,7),F={month:'',cat:'',src:'',type:''},RS=0,UNDO=null,TT,BK='';
+let view='home',M=today().slice(0,7),F={month:'',cat:'',src:'',type:'',q:''},RS=0,UNDO=null,TT,BK='';
 
 /* ===== single source of truth ===== */
 function calc(){
@@ -227,22 +301,22 @@ function txRow(x,del=true){
  else if(x.kind==='income'){title=t('inc');sub=t1('from')+' · '+nm(S.sources,x.src);amt=`<span class="inc">${sa('+',x.amount)}</span>`}
  else if(x.dir==='out'){title=t('withdraw');sub=t1('to')+' · '+nm(S.sources,x.src);amt=`<span class="sav">${tk(x.amount)}</span><span class="badge b-mute">${t('withdrawn')}</span>`}
  else{title=t('moved');sub=t1('from')+' · '+nm(S.sources,x.src);amt=`<span class="sav">${sa('+',x.amount)}</span><span class="badge b-sav">${t('bSaved')}</span>`}
- return`<div class="row"><div class="grow"><b>${esc(title)}</b> <span class="mute">· ${fd(x.date)}</span><div class="mute">${esc(sub)}${x.note?' · '+esc(x.note):''}</div></div><div class="amt">${amt}</div>${del?`<button class="x noprint" onclick="del('${x.kind}','${x.id}')" aria-label="${t('del')}">✕</button>`:''}</div>`;
+ return`<div class="row"><div class="grow"><b>${esc(title)}</b>${x.tag?`<span class="badge b-tag">${esc(t1(TAGS[x.tag].k))}</span>`:''} <span class="mute">· ${fd(x.date)}</span><div class="mute">${esc(sub)}${x.note?' · '+esc(x.note):''}</div></div><div class="amt">${amt}</div>${del?`<button class="x noprint" onclick="del('${x.kind}','${x.id}')" aria-label="${t('del')}">${ic('x')}</button>`:''}</div>`;
 }
 function toast(msg,undo){const e=el('toast');e.innerHTML=esc(msg)+(undo?`<button onclick="doUndo()">${t('undo')}</button>`:'');e.style.display='flex';UNDO=undo||null;clearTimeout(TT);TT=setTimeout(()=>{e.style.display='none';UNDO=null},7000)}
 function doUndo(){if(UNDO)UNDO();el('toast').style.display='none';UNDO=null}
 function del(kind,id){const i=S[kind].findIndex(x=>x.id===id);if(i<0)return;const[it]=S[kind].splice(i,1);save();render();toast(t('deleted'),()=>{S[kind].splice(i,0,it);save();render()})}
-const head=(h)=>`<header><h1>${h}</h1><button class="x noprint" onclick="go('settings')" aria-label="${t('settings')}">⚙️</button></header>`;
-const mNav=()=>`<div class="card noprint" style="display:flex;justify-content:space-between;align-items:center"><button class="x" onclick="M=mAdd(M,${prim()==='ur'?1:-1});render()">‹</button><b>${mLabel(M)}</b><button class="x" onclick="M=mAdd(M,${prim()==='ur'?-1:1});render()">›</button></div>`;
+const head=(h)=>`<header><h1>${h}</h1><span class="noprint"><button class="x" onclick="openAssist()" aria-label="${t('assistant')}">${ic('chat')}</button><button class="x" onclick="go('settings')" aria-label="${t('settings')}">${ic('sliders')}</button></span></header>`;
+const mNav=()=>`<div class="card noprint" style="display:flex;justify-content:space-between;align-items:center"><button class="x" onclick="M=mAdd(M,${prim()==='ur'?1:-1});render()">${ic('chevL')}</button><b>${mLabel(M)}</b><button class="x" onclick="M=mAdd(M,${prim()==='ur'?-1:1});render()">${ic('chevR')}</button></div>`;
 const days14=()=>S.lastBackup?(Date.now()-Date.parse(S.lastBackup))/864e5:999;
 
 /* ===== views ===== */
 function vHome(){
  const c=calc(),m0=today().slice(0,7),b=budget(m0),ms=monthExp(m0),n=allTx().length;
- return head(esc(S.name)||t('app'))+
+ return head(esc(S.name)||t('app'))+homeExtras()+
  (S.demo?`<div class="info">${t('_demoB')}</div>`:'')+
  (n>0&&days14()>14?`<div class="info">${t('_remind')} <button class="btn s" onclick="go('settings')">${t('settings')}</button></div>`:'')+
- c.sources.filter(s=>s.left<0).map(s=>`<div class="warn">⚠ ${esc(s.name)}: ${sg(s.left)}. ${t('negWarn')}</div>`).join('')+
+ c.sources.filter(s=>s.left<0).map(s=>`<div class="warn">${ic('alert')} ${esc(s.name)}: ${sg(s.left)}. ${t('negWarn')}</div>`).join('')+
  `<div class="card hero"><div class="mute">${t('bal')}</div><div class="big ${c.bal<0?'exp':''}">${sg(c.bal)}</div><div class="mute">${t('inc')} − ${t('exp')} − ${t('sav')}</div></div>
  <div class="grid"><div class="card t-inc"><div class="mute">${t('inc')}</div><b class="inc" style="font-size:19px">${tk(c.inc)}</b></div>
  <div class="card t-exp"><div class="mute">${t('exp')}</div><b class="exp" style="font-size:19px">${tk(c.exp)}</b></div>
@@ -253,14 +327,14 @@ function vHome(){
 }
 function catRows(by,tot){const r=Object.entries(by).sort((a,b)=>b[1]-a[1]);if(!r.length)return'';return`<h2>${t('byCat')} · ${tk(tot)}</h2><div class="card">${r.map(([c,a])=>`<div style="margin:6px 0"><div style="display:flex;justify-content:space-between"><span>${esc(nm(S.cats,c))}</span><b>${tk(a)} <span class="mute"><bdi dir="ltr">${Math.round(a/tot*100)}%</bdi></span></b></div><div class="bar"><i class="over" style="width:${a/tot*100}%"></i></div></div>`).join('')}</div>`}
 function vLog(){
- const list=allTx().filter(x=>(!F.month||x.date.startsWith(F.month))&&(!F.src||x.src===F.src)&&(!F.type||x.kind===F.type)&&(!F.cat||(x.kind==='expense'&&x.cat===F.cat)));
+ const list=allTx().filter(x=>(!F.month||x.date.startsWith(F.month))&&(!F.src||x.src===F.src)&&(!F.type||x.kind===F.type)&&(!F.cat||(x.kind==='expense'&&x.cat===F.cat))&&matchQ(x));
  const ex=list.filter(x=>x.kind==='expense'),tot=sum(ex),by={};ex.forEach(e=>by[e.cat]=r2((by[e.cat]||0)+e.amount));
  const op=(l,v)=>l.map(x=>`<option value="${x.id}" ${v===x.id?'selected':''}>${esc(x.name)}</option>`).join('');
- return head(t('log'))+`<div class="card noprint"><div class="two"><div><label style="margin-top:0">${t('month')}</label><input type="month" value="${F.month}" onchange="F.month=this.value;render()"></div>
+ return head(t('log'))+`<div class="card noprint"><input type="search" placeholder="${t('search')}" value="${esc(F.q||'')}" onchange="F.q=this.value;render()" style="margin-bottom:6px"><div class="two"><div><label style="margin-top:0">${t('month')}</label><input type="month" value="${F.month}" onchange="F.month=this.value;render()"></div>
  <div><label style="margin-top:0">${t('type')}</label><select onchange="F.type=this.value;render()">${[['',t('all')],['expense',t('exp')],['income',t('inc')],['savings',t('sav')]].map(o=>`<option value="${o[0]}" ${F.type===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
  <div><label>${t('cat')}</label><select onchange="F.cat=this.value;render()"><option value="">${t('all')}</option>${op(S.cats,F.cat)}</select></div>
  <div><label>${t('src')}</label><select onchange="F.src=this.value;render()"><option value="">${t('all')}</option>${op(S.sources,F.src)}</select></div></div>
- <div class="btns"><button class="btn s" onclick="F={month:'',cat:'',src:'',type:''};render()">${t('clear')}</button><button class="btn s" onclick="M=F.month||M;go('report')">🧾 ${t('statement')}</button></div></div>
+ <div class="btns"><button class="btn s" onclick="F={month:'',cat:'',src:'',type:'',q:''};render()">${t('clear')}</button><button class="btn s" onclick="M=F.month||M;go('report')">${ic('receipt')} ${t('statement')}</button></div></div>
  ${catRows(by,tot)}<h2>${list.length} ${t('entries')}</h2><div class="card">${list.map(x=>txRow(x)).join('')||`<div class="empty">${t('nothing')}</div>`}</div>`;
 }
 function vBudget(){
@@ -285,7 +359,7 @@ function vWallets(){
  return head(t('wallets'))+`<div class="card t-sav"><div class="mute">${t('savBal')}</div><div class="big sav">${tk(c.sav)}</div><div class="btns"><button class="btn s" onclick="openSheet('savings','in')">+ ${t('moveSav')}</button><button class="btn s" onclick="openSheet('savings','out')">${t('withdraw')}</button></div></div>
  <h2>${t('sources')}</h2>
  ${c.sources.map(s=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(s.name)}</b><b class="${s.left<0?'exp':''}">${sg(s.left)} ${t('left')}</b></div>
- ${s.left<0?`<div class="warn" style="margin:8px 0 0">⚠ ${t('negWarn')}</div>`:''}
+ ${s.left<0?`<div class="warn" style="margin:8px 0 0">${ic('alert')} ${t('negWarn')}</div>`:''}
  <div class="grid" style="margin-top:8px;grid-template-columns:1fr 1fr 1fr"><div><div class="mute">${t('received')}</div><b class="inc">${tk(s.rec)}</b></div><div><div class="mute">${t('spent')}</div><b class="exp">${tk(s.sp)}</b></div><div><div class="mute">${t('bSaved')}</div><b class="sav">${tk(s.sv)}</b></div></div></div>`).join('')}`;
 }
 
@@ -307,7 +381,7 @@ function drawSheet(){
  const k=ST.kind,col=k==='expense'?'exp':k==='income'?'inc':'sav';
  el('sheet').innerHTML=`<div class="seg">${[['expense','exp'],['income','inc'],['savings','sav']].map(x=>`<button class="${k===x[0]?'on k-'+x[0]:''}" onclick="pick('kind','${x[0]}')">${t(x[1])}</button>`).join('')}</div>
  <div class="two"><div><label>${t('amount')} (${esc(S.cur)})</label><input id="f_amt" type="number" inputmode="decimal" min="0" placeholder="0" value="${esc(ST.amt)}"></div><div><label>${t('date')}</label><input id="f_date" type="date" value="${ST.date}"></div></div>
- ${k==='expense'?`<label>${t('cat')}</label>${chips(S.cats,'cat')}`:''}
+ ${k==='expense'?`<label>${t('cat')}</label>${chips(S.cats,'cat')}<label>${t('tags')}</label><div class="chips">${Object.keys(TAGS).map(g=>`<button class="chip ${ST.tag===g?'on':''}" onclick="pick('tag',ST.tag==='${g}'?'':'${g}')">${ic(TAGS[g].i)} ${t(TAGS[g].k)}</button>`).join('')}</div>`:''}
  ${k==='savings'?`<div class="seg" style="margin-top:12px"><button class="${ST.dir==='in'?'on k-savings':''}" onclick="pick('dir','in')">${t('moveSav')}</button><button class="${ST.dir==='out'?'on k-n':''}" onclick="pick('dir','out')">${t('withdraw')}</button></div>`:''}
  <label>${k==='income'?t('recvFrom'):k==='expense'?t('paidFrom'):t('src')}</label>${chips(S.sources,'src')}${k==='income'?incExtra():''}
  <label>${t('note')}</label><input id="f_note" value="${esc(ST.note)}">
@@ -320,7 +394,7 @@ function saveEntry(){
  if(!vd(ST.date))return err(t('date')+' ?');
  if(k==='savings'&&ST.dir==='out'&&amt>calc().sav)return err(t('noSav'));
  const b={id:uid(),date:ST.date,amount:r2(amt),src:ST.src,note:ST.note.trim().slice(0,200)};
- if(k==='expense'){b.cat=ST.cat;S.expense.push(b);S.lastCat=ST.cat}else if(k==='income')S.income.push(b);else{b.dir=ST.dir;S.savings.push(b)}
+ if(k==='expense'){b.cat=ST.cat;if(ST.tag)b.tag=ST.tag;S.expense.push(b);S.lastCat=ST.cat}else if(k==='income')S.income.push(b);else{b.dir=ST.dir;S.savings.push(b)}
  S.lastSrc=ST.src;save();closeSheet();render();toast(t('saved')+' '+tkp(amt));
 }
 
@@ -340,7 +414,7 @@ function drawOb(){
  ${S.langMode==='bi'?`<label>${t('lang2')}</label><div class="chips">${['bn','hi','ur'].map(l=>`<button class="chip ${S.lang2===l?'on':''}" onclick="obL2('${l}')">${LN[l]}</button>`).join('')}</div>`:''}
  <label>${t('cur')}</label>${curUI('obCur','ob_cur',OB.cur)}
  <label>${t('preset')}</label><div class="chips">${Object.entries(PRE).map(([k,p])=>`<button class="chip ${OB.preset===k?'on':''}" onclick="obPick('preset','${k}')">${t(p.n)}</button>`).join('')}</div>
- <button class="btn" onclick="obStart(false)">${t('start')}</button><button class="btn" style="background:var(--savbg);color:var(--sav)" onclick="obStart(true)">🧪 ${t('demo')}</button>`;
+ <button class="btn" onclick="obStart(false)">${t('start')}</button><button class="btn" style="background:var(--savbg);color:var(--sav)" onclick="obStart(true)">${ic('flask')} ${t('demo')}</button>`;
 }
 const obMode=v=>obPick('mode',v),obCur=v=>obPick('cur',v);
 function obL2(l){obCap();S.lang2=l;applyLang();drawOb()}
@@ -363,19 +437,22 @@ function obStart(demo){
 function setCur(v){S.cur=(v||'').trim().slice(0,4);save();render()}
 function setLang(v){S.langMode=v;applyLang();save();render()}
 function vSettings(){
- const lst=(k,title)=>`<h2>${t(title)}</h2><div class="card">${S[k].map((x,i)=>`<div class="row"><button class="x" ${i?'':'disabled'} onclick="mv('${k}',${i},-1)">↑</button><button class="x" ${i<S[k].length-1?'':'disabled'} onclick="mv('${k}',${i},1)">↓</button><input value="${esc(x.name)}" maxlength="60" onchange="rename('${k}','${x.id}',this.value)"><button class="x" onclick="rmItem('${k}','${x.id}')" aria-label="${t('del')}">✕</button></div>`).join('')}<div class="row"><input id="new_${k}" maxlength="60" placeholder="${t('newName')}"><button class="btn s" onclick="addItem('${k}')">${t('add')}</button></div></div>`;
- return head(t('settings'))+`<div class="btns" style="margin:0 0 10px"><button class="btn s" onclick="go('home')">← ${t('back')}</button><button class="btn s" onclick="M=today().slice(0,7);go('report')">🧾 ${t('statement')}</button></div>
- <div class="card"><label style="margin-top:0">${t('name')}</label><input maxlength="40" value="${esc(S.name)}" onchange="S.name=this.value.trim();save();applyLang();render()">
- <label>${t('lang')}</label>${langChips('setLang',S.langMode)}
- ${S.langMode==='bi'?`<label>${t('lang2')}</label><div class="chips">${['bn','hi','ur'].map(l=>`<button class="chip ${S.lang2===l?'on':''}" onclick="S.lang2='${l}';save();applyLang();render()">${LN[l]}</button>`).join('')}</div>`:''}
- <label>${t('cur')}</label>${curUI('setCur','set_cur',S.cur)}
- <label>${t('theme')}</label><div class="seg">${[['','auto'],['light','light'],['dark','dark']].map(x=>`<button class="${S.theme===x[0]?'on k-n':''}" onclick="S.theme='${x[0]}';save();applyLang();render()">${t(x[1])}</button>`).join('')}</div></div>
- ${lst('sources','sources')}<div class="chips" style="margin:-4px 0 8px">${sugChips('quickSet')}</div>${lst('cats','cats')}
- <h2>${t('backup')}</h2><div class="card"><div class="info">🔒 ${t('_priv')}</div><div class="mute">${t('lastB')}: ${S.lastBackup?new Date(S.lastBackup).toLocaleString(lc()):t('never')}</div>
- <textarea id="bk" rows="5" style="margin-top:8px;font-size:12px;direction:ltr" placeholder="JSON">${esc(BK)}</textarea>
- <div class="btns"><button class="btn s" onclick="doExport()">⬇ ${t('dlJson')}</button><button class="btn s" onclick="copyBk()">${t('copy')}</button><label class="btn s" style="margin:0;color:var(--ink)">${t('file')}<input type="file" accept=".json,application/json" style="display:none" onchange="readFile(this)"></label><button class="btn s" onclick="doValidate()">${t('valid')}</button><button class="btn s" onclick="doImport()">${t('imp')}</button></div>
- <div class="mute" style="margin-top:10px">${t('_tpl')}</div><div class="btns"><button class="btn s" onclick="doTpl()">⬇ ${t('dlTpl')}</button></div><div id="bkmsg" class="mute" style="margin-top:8px"></div></div>
- <h2>${t('reset')}</h2>${RS?`<div class="warn">${t('_reset')}<div class="btns"><button class="btn s d" onclick="doReset()">${t('resetYes')}</button><button class="btn s" onclick="RS=0;render()">${t('cancel')}</button></div></div>`:`<div class="btns"><button class="btn s" onclick="RS=1;render()">${t('reset')}</button><button class="btn s" onclick="openOb()">🧪 ${t('demo')}</button></div>`}`;
+ const lst=k=>S[k].map((x,i)=>`<div class="row"><button class="x" ${i?'':'disabled'} onclick="mv('${k}',${i},-1)">${ic('up')}</button><button class="x" ${i<S[k].length-1?'':'disabled'} onclick="mv('${k}',${i},1)">${ic('down')}</button><input value="${esc(x.name)}" maxlength="60" onchange="rename('${k}','${x.id}',this.value)"><button class="x" onclick="rmItem('${k}','${x.id}')" aria-label="${t('del')}">${ic('x')}</button></div>`).join('')+`<div class="row"><input id="new_${k}" maxlength="60" placeholder="${t('newName')}"><button class="btn s" onclick="addItem('${k}')">${t('add')}</button></div>`;
+ const G=(i,ti,b)=>`<div class="grp"><div class="gh"><span class="gi">${ic(i)}</span><b>${t(ti)}</b></div>${b}</div>`;
+ return head(t('settings'))+`<div class="btns" style="margin:0 0 12px"><button class="btn s" onclick="go('home')">${ic('back','flip')} ${t('back')}</button><button class="btn s" onclick="M=today().slice(0,7);go('report')">${ic('receipt')} ${t('statement')}</button><button class="btn s" onclick="openAssist()">${ic('spark')} ${t('assistant')}</button></div>`
+ +G('user','profile',`<input maxlength="40" placeholder="${t('name')}" value="${esc(S.name)}" onchange="S.name=this.value.trim();save();applyLang();render()">`)
+ +G('globe','langrtl',langChips('setLang',S.langMode)+(S.langMode==='bi'?`<div class="chips" style="margin-top:8px">${['bn','hi','ur'].map(l=>`<button class="chip ${S.lang2===l?'on':''}" onclick="S.lang2='${l}';save();applyLang();render()">${LN[l]}</button>`).join('')}</div>`:'')+`<div class="mute" style="margin-top:8px">${t('_rtlNote')}</div>`)
+ +G('coin','cur',curUI('setCur','set_cur',S.cur))
+ +G('moon','theme',`<div class="seg">${[['','auto'],['light','light'],['dark','dark']].map(x=>`<button class="${S.theme===x[0]?'on k-n':''}" onclick="S.theme='${x[0]}';save();applyLang();render()">${t(x[1])}</button>`).join('')}</div>`)
+ +G('receipt','rcpt',`<div class="seg"><button class="${S.onePage?'on k-n':''}" onclick="S.onePage=true;save();render()">${t('one')}</button><button class="${!S.onePage?'on k-n':''}" onclick="S.onePage=false;save();render()">${t('full')}</button></div>`)
+ +G('wallet','sources',lst('sources')+`<div class="chips" style="margin-top:8px">${sugChips('quickSet')}</div>`)
+ +G('tag','cats',lst('cats'))
+ +G('archive','backup',`<div class="info">${ic('lock')} ${t('_priv')}</div><div class="mute">${t('lastB')}: ${S.lastBackup?new Date(S.lastBackup).toLocaleString(lc()):t('never')}</div>
+ <textarea id="bk" rows="4" style="margin-top:8px;font-size:12px;direction:ltr" placeholder="JSON">${esc(BK)}</textarea>
+ <div class="btns"><button class="btn s" onclick="doExport()">${ic('dl')} ${t('dlJson')}</button><button class="btn s" onclick="copyBk()">${t('copy')}</button><label class="btn s" style="margin:0;color:var(--ink)">${t('file')}<input type="file" accept=".json,application/json" style="display:none" onchange="readFile(this)"></label><button class="btn s" onclick="doValidate()">${t('valid')}</button><button class="btn s" onclick="doImport()">${t('imp')}</button></div>
+ <div class="mute" style="margin-top:10px">${t('_tpl')}</div><div class="btns"><button class="btn s" onclick="doTpl()">${ic('dl')} ${t('dlTpl')}</button></div><div id="bkmsg" class="mute" style="margin-top:8px"></div>`)
+ +G('alert','reset',RS?`<div class="warn">${t('_reset')}<div class="btns"><button class="btn s d" onclick="doReset()">${t('resetYes')}</button><button class="btn s" onclick="RS=0;render()">${t('cancel')}</button></div></div>`:`<div class="btns"><button class="btn s" onclick="RS=1;render()">${t('reset')}</button><button class="btn s" onclick="openOb()">${ic('flask')} ${t('demo')}</button></div>`)
+ +creatorCard();
 }
 function rename(k,id,v){v=v.trim();if(v){S[k].find(x=>x.id===id).name=v.slice(0,60);save()}render()}
 function addItem(k){const v=el('new_'+k).value.trim();if(!v)return;S[k].push({id:uid(),name:v.slice(0,60)});save();render()}
@@ -391,9 +468,9 @@ function openSheet0(h){el('sheet').innerHTML=h;el('ov').classList.add('show')}
 function doReassign(k,id){const to=el('rs_to').value,f=k==='sources'?'src':'cat';refs(k,id).forEach(x=>x[f]=to);dropItem(k,id);closeSheet();toast(t('saved'))}
 function doReset(){const old=S;try{localStorage.removeItem(KEYS.cur)}catch(e){}S=def();RS=0;view='home';applyLang();render();openOb();toast(t('reset'),()=>{S=old;save();closeSheet();applyLang();render()})}
 function say(m,ok){const e=el('bkmsg');if(e){e.textContent=m;e.className='mute '+(ok?'inc':'exp')}}
-async function dlBlob(name,blob){try{const d=window.claude&&await claude.use('downloads');if(!d)return false;await d.save({filename:name,data:blob});return true}catch(e){return false}}
+function dlBlob(name,blob){try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);return true}catch(e){return false}}
 const dlText=(n,s,m)=>dlBlob(n,new Blob([s],{type:m||'application/json'}));
-async function doExport(){BK=JSON.stringify(S,null,1);const ok=await dlText('money-tracker-backup-'+today()+'.json',BK);S.lastBackup=new Date().toISOString();save();render();say(ok?'✓ .json':'Download blocked: copy the text above and save it in a file.',ok)}
+async function doExport(){BK=JSON.stringify(S,null,1);const ok=await dlText('money-tracker-backup-'+today()+'.json',BK);S.lastBackup=new Date().toISOString();save();render();say(ok?'✓ .json':'Download blocked: copy the text above and save it in a file.',ok);return ok}
 function copyBk(){const a=el('bk');if(!a.value)a.value=JSON.stringify(S,null,1);a.select();try{navigator.clipboard.writeText(a.value)}catch(e){try{document.execCommand('copy')}catch(e2){}}S.lastBackup=new Date().toISOString();save();say(t('copied'),true)}
 function readFile(inp){const f=inp.files[0];if(!f)return;if(f.size>5e6)return say('File too large',false);const r=new FileReader();r.onload=()=>{BK=String(r.result);render();say(t('file')+' ✓',true)};r.readAsText(f)}
 function parseBk(){let o;try{o=JSON.parse(el('bk').value)}catch(e){return{e:['Not valid JSON']}}if(o&&o.type==='money-tracker-template')return tplCheck(o);return parse(o)}
@@ -419,16 +496,22 @@ function doImport(){
 /* ===== monthly statement receipt ===== */
 const FONTURL='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap';
 const RF='"Hind Siliguri","Noto Sans Bengali","Nirmala UI","Noto Sans Devanagari","Mangal","Noto Nastaliq Urdu","Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif';
-const RCSS=`.rc{--ink:#16201b;--mute:#5d6862;--line:#dfe4e0;--inc:#059669;--incbg:#dcf5ea;--exp:#d9432e;--expbg:#fde8e4;--sav:#2f5bea;--savbg:#e0e8fd;--warn:#b45309;--warnbg:#fef3c7;overflow:hidden;background:#fff;color:var(--ink);font:14px/1.6 ${RF};padding:20px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
-.rc h1{font-size:20px;margin:0}.rc h2{font-size:14px;margin:16px 0 6px;color:var(--mute)}.rc .mute{color:var(--mute);font-size:12px}.rc .inc{color:var(--inc)}.rc .exp{color:var(--exp)}.rc .sav{color:var(--sav)}
+const RCSS=`.rc{--ink:#16201b;--mute:#5d6862;--line:#dfe4e0;--inc:#059669;--incbg:#dcf5ea;--exp:#d9432e;--expbg:#fde8e4;--sav:#2f5bea;--savbg:#e0e8fd;--warn:#b45309;--warnbg:#fef3c7;overflow:hidden;background:#fff;color:var(--ink);font-family:${RF};font-size:var(--fs,13px);line-height:1.45;padding:16px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.rc h1{font-size:20px;margin:0}.rc h2{font-size:12px;margin:10px 0 4px;color:var(--mute)}.rc .mute{color:var(--mute);font-size:12px}.rc .inc{color:var(--inc)}.rc .exp{color:var(--exp)}.rc .sav{color:var(--sav)}
 .rc table{width:100%;border-collapse:collapse;font-size:13px}.rc td,.rc th{padding:4px;text-align:end;border-bottom:1px solid var(--line)}.rc td:first-child,.rc th:first-child{text-align:start}
 .rc .row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.rc .grow{flex:1;min-width:0}.rc .amt{font-weight:600;white-space:nowrap}
 .rc .badge{font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;margin-inline-start:4px}.rc .b-sav{background:var(--savbg);color:var(--sav)}.rc .b-mute{background:var(--line);color:var(--mute)}
 .rc .warn{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:6px 10px;margin:6px 0;font-weight:600}.rc .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.rc .bar i{display:block;height:100%;background:var(--exp)}
-.rc .hd{background:linear-gradient(135deg,#0f766e,#2f5bea);color:#fff;margin:-20px -20px 14px;padding:16px 20px}.rc .hd h1{color:#fff;margin:2px 0}.rc .hd .k{font-size:12px;opacity:.9}
+.rc .hd{background:linear-gradient(135deg,#0f766e,#2f5bea);color:#fff;margin:-16px -16px 10px;padding:12px 16px}.rc .hd h1{color:#fff;margin:2px 0}.rc .hd .k{font-size:12px;opacity:.9}
 .rc .pl{display:inline-block;background:rgba(255,255,255,.22);border-radius:99px;padding:1px 12px;font-size:12px}
 .rc .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rc .tile{border-radius:10px;padding:8px 10px}.rc .tile b{font-size:15px}.rc .ti{background:var(--incbg)}.rc .te{background:var(--expbg)}.rc .ts{background:var(--savbg)}
-.rc h2{border-top:1px dashed var(--line);padding-top:10px}
+.rc h2{border-top:1px dashed var(--line);padding-top:6px}
+.rc .kv{display:flex;justify-content:space-between;padding:5px 0;font-size:calc(var(--fs,13px) + 2px)}.rc .kv.mute{font-size:12px}
+.rc .wc{display:flex;flex-wrap:wrap;gap:5px}.rc .wch{border-radius:99px;padding:1px 10px;background:var(--savbg);font-size:.92em}.rc .wch.ng{background:var(--warnbg);color:var(--warn)}
+.rc .ln{display:flex;gap:8px;padding:2px 0;border-top:1px solid var(--line);white-space:nowrap}.rc .ln .d{color:var(--mute);min-width:44px}.rc .ln .tt{flex:1;overflow:hidden;text-overflow:ellipsis;min-width:0}.rc .ln .am{font-weight:600}
+.rc .ic{width:1.15em;height:1.15em;vertical-align:-.2em}
+.rc .ft{margin-top:10px;padding-top:6px;border-top:1px dashed var(--line);font-size:10px;color:var(--mute);text-align:center}
+@page{margin:10mm}
 @media print{.rc{border:0;padding:0}.rc .hd{margin:0 0 12px;border-radius:12px}}`;
 el('rcss').textContent=RCSS;
 function repData(){
@@ -437,19 +520,27 @@ function repData(){
  const ms=S.sources.map(s=>({name:s.name,rec:sum(tx.filter(x=>x.kind==='income'&&x.src===s.id)),sp:sum(ex.filter(x=>x.src===s.id))}));
  return{tx,by,inc,exp,sv,ms,c:calc()};
 }
+let RALL=false;
+function rcLine(x){let a,tt,cls;
+ if(x.kind==='expense'){tt=nm(S.cats,x.cat)+' · '+nm(S.sources,x.src)+(x.tag?' · '+t1(TAGS[x.tag].k):'');cls='exp';a=sa('−',x.amount)}
+ else if(x.kind==='income'){tt=t1('from')+' · '+nm(S.sources,x.src);cls='inc';a=sa('+',x.amount)}
+ else{tt=x.dir==='out'?t1('withdrawn'):t1('moved');cls='sav';a=x.dir==='out'?tk(x.amount):sa('+',x.amount)}
+ return`<div class="ln"><span class="d">${fd(x.date)}</span><span class="tt">${esc(tt)}${x.note?' · '+esc(x.note):''}</span><span class="am ${cls}">${a}</span></div>`}
 function vReport(){
- const r=repData(),b=budget(M),neg=r.c.sources.filter(s=>s.left<0);
- return head(t('statement'))+`<div class="btns noprint" style="margin:0 0 10px"><button class="btn s" onclick="go('log')">← ${t('back')}</button></div>${mNav()}
- <div class="btns noprint" style="margin:0 0 6px"><button class="btn s" onclick="printReceipt()">📄 ${t('pdf')}</button><button class="btn s" onclick="openTab()">↗ ${t('tab')}</button><button class="btn s" onclick="dlPng()">🖼 ${t('png')}</button><button class="btn s" onclick="copyReport()">${t('copyTxt')}</button><button class="btn s" onclick="dlReport()">⬇ ${t('dlTxt')}</button></div>
+ const r=repData(),b=budget(M),neg=r.c.sources.filter(s=>s.left<0),many=r.tx.length>8,lim=S.onePage&&!RALL&&many;
+ const list=lim?r.tx.slice(-8):r.tx,n=list.length,fs=!S.onePage?13:n>24?10:n>14?11:n>8?12:13;
+ const cats=Object.entries(r.by).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ return head(t('statement'))+`<div class="btns noprint" style="margin:0 0 10px"><button class="btn s" onclick="go('log')">${ic('back','flip')} ${t('back')}</button></div>${mNav()}
+ <div class="btns noprint" style="margin:0 0 6px"><button class="btn s" onclick="printReceipt()">${ic('file')} ${t('pdf')}</button><button class="btn s" onclick="openTab()">${ic('ext')} ${t('tab')}</button><button class="btn s" onclick="dlPng()">${ic('image')} ${t('png')}</button><button class="btn s" onclick="copyReport()">${t('copyTxt')}</button><button class="btn s" onclick="dlReport()">${ic('dl')} ${t('dlTxt')}</button>${S.onePage&&many?`<button class="btn s" onclick="RALL=!RALL;render()">${RALL?t('latest8'):t('showAll')}</button>`:''}</div>
  <div class="mute noprint" style="margin-bottom:10px">${t('_pdf')}</div><div id="rmsg" class="warn noprint" style="display:none"></div>
- <div class="rc" id="rc" dir="${prim()==='ur'?'rtl':'ltr'}" lang="${prim()}"><div class="hd"><div class="k">🧾 ${t('statement')}</div><h1>${esc(S.name)||t('app')}</h1><span class="pl">${mLabel(M)}</span></div>
+ <div class="rc" id="rc" style="--fs:${fs}px" dir="${prim()==='ur'?'rtl':'ltr'}" lang="${prim()}"><div class="hd"><div class="k">${ic('receipt')} ${t('statement')}</div><h1>${esc(S.name)||t('app')}</h1><span class="pl">${mLabel(M)}</span></div>
  <div class="tiles"><div class="tile ti"><div class="mute">${t('inc')}</div><b class="inc">${sa('+',r.inc)}</b></div><div class="tile te"><div class="mute">${t('exp')}</div><b class="exp">${sa('−',r.exp)}</b></div><div class="tile ts"><div class="mute">${t('sav')}</div><b class="sav">${sg(r.sv)}</b></div></div>
- <h2>${t('bal')}</h2><table><tr><td><b>${t('net')}</b></td><td><b>${sg(r.inc-r.exp-r.sv)}</b></td></tr><tr><td><b>${t('bal')}</b></td><td><b>${sg(r.c.bal)}</b></td></tr>${b.total?`<tr><td>${t('monthlyBudget')}</td><td>${tk(r.exp)} / ${tk(b.total)}</td></tr>`:''}</table>
- <h2>${t('wNow')}</h2><table><tr><th>${t('src')}</th><th>${t('received')}</th><th>${t('spent')}</th><th>${t('left')}</th></tr>${r.c.sources.map((s,i)=>`<tr><td>${esc(s.name)}</td><td>${tk(r.ms[i].rec)}</td><td>${tk(r.ms[i].sp)}</td><td class="${s.left<0?'exp':''}">${sg(s.left)}</td></tr>`).join('')}</table>
- ${neg.map(s=>`<div class="warn">⚠ ${esc(s.name)}: ${t('negWarn')}</div>`).join('')}
- ${catRows(r.by,r.exp).replace(/class="card"/g,'').replace(/<h2>/,'<h2>')}
- <h2>${t('items')} (${r.tx.length})</h2>${r.tx.map(x=>txRow(x,false)).join('')||`<div class="empty">${t('nothing')}</div>`}
- <div class="mute" style="margin-top:12px">${new Date().toLocaleDateString(lc())} · ${t('app')}</div></div>`;
+ <div class="kv"><span><b>${t('bal')}</b></span><b>${sg(r.c.bal)}</b></div>${b.total?`<div class="kv mute"><span>${t('monthlyBudget')}</span><span>${tk(r.exp)} / ${tk(b.total)}</span></div>`:''}
+ <h2>${t('sources')}</h2><div class="wc">${r.c.sources.map(s=>`<span class="wch ${s.left<0?'ng':''}">${esc(s.name)} <b>${sg(s.left)}</b>${s.left<0?' '+ic('alert'):''}</span>`).join('')}</div>
+ ${neg.length?`<div class="warn">${ic('alert')} ${neg.map(s=>esc(s.name)).join(', ')}: ${t('negWarn')}</div>`:''}
+ ${cats.length?`<h2>${t('byCat')}</h2><div class="wc">${cats.map(([c,a])=>`<span class="wch">${esc(nm(S.cats,c))} <b>${tk(a)}</b></span>`).join('')}</div>`:''}
+ <h2>${t('items')} (${n}${lim?' / '+r.tx.length:''})</h2>${list.map(rcLine).join('')||`<div class="mute">${t('nothing')}</div>`}${lim?`<div class="mute">+${r.tx.length-8} ${t('more')}</div>`:''}
+ <div class="ft">${esc(t('_credit'))}</div></div>`;
 }
 function reportText(){
  const r=repData(),L=[(S.name||t('app'))+' – '+t('statement')+' – '+mLabel(M),'',t('inc')+': '+tkp(r.inc),t('exp')+': '+tkp(r.exp),t('sav')+': '+sgp(r.sv),t('bal')+': '+sgp(r.c.bal),'',t('sources')+':',...r.c.sources.map(s=>'- '+s.name+': '+sgp(s.left)+(s.left<0?'  ⚠ '+t('negWarn'):'')),'',t('byCat')+':',...Object.entries(r.by).map(([c,a])=>'- '+nm(S.cats,c)+': '+tkp(a)),'',t('items')+':',...r.tx.map(x=>x.date+'  '+(x.kind==='expense'?'−':x.kind==='income'?'+':x.dir==='out'?'↩':'→')+tkp(x.amount)+'  '+nm(S.sources,x.src)+(x.cat?' / '+nm(S.cats,x.cat):'')+(x.note?'  '+x.note:''))];
@@ -458,7 +549,7 @@ function reportText(){
 function copyReport(){try{navigator.clipboard.writeText(reportText()).then(()=>toast(t('copied')),()=>toast('Copy blocked'))}catch(e){toast('Copy blocked')}}
 async function dlReport(){if(!(await dlText('statement-'+M+'.txt',reportText(),'text/plain;charset=utf-8')))toast('Download blocked')}
 function printReceipt(){const m=el('rmsg');m.className='info noprint';m.textContent=t('_printHint');m.style.display='block';try{window.print()}catch(e){}}
-function printHtml(){const n=el('rc');return`<!DOCTYPE html><html lang="${prim()}" dir="${prim()==='ur'?'rtl':'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(S.name||t('app'))} · ${mLabel(M)}</title><link href="${FONTURL}" rel="stylesheet"><style>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#eef1ef;padding:16px;font-family:${RF}}.wrap{max-width:640px;margin:auto}.np button{font:inherit;padding:9px 14px;border-radius:10px;border:0;background:#16201b;color:#fff;margin-bottom:12px}${RCSS}@media print{body{background:#fff;padding:0}.np{display:none}}</style></head><body><div class="wrap"><div class="np"><button onclick="window.print()">📄 ${esc(t('pdf'))}</button></div>${n.outerHTML}</div></body></html>`}
+function printHtml(){const n=el('rc');return`<!DOCTYPE html><html lang="${prim()}" dir="${prim()==='ur'?'rtl':'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(S.name||t('app'))} · ${mLabel(M)}</title><link href="${FONTURL}" rel="stylesheet"><style>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#eef1ef;padding:16px;font-family:${RF}}.wrap{max-width:640px;margin:auto}.np button{font:inherit;padding:9px 14px;border-radius:10px;border:0;background:#16201b;color:#fff;margin-bottom:12px}${RCSS}@media print{body{background:#fff;padding:0}.np{display:none}}</style></head><body><div class="wrap"><div class="np"><button onclick="window.print()">${esc(t('pdf'))}</button></div>${n.outerHTML}</div></body></html>`}
 function openTab(){const h=printHtml(),m=el('rmsg');let w=null;try{const u=URL.createObjectURL(new Blob([h],{type:'text/html;charset=utf-8'}));w=window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),120000)}catch(e){}
  if(!w){dlText('receipt-'+M+'.html',h,'text/html;charset=utf-8');m.className='warn noprint';m.textContent=t('_popup');m.style.display='block'}}
 function dlPng(){
@@ -470,12 +561,112 @@ function dlPng(){
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}catch(e){fail()}
 }
 
+/* ===== creator card ===== */
+const CREATOR={name:'Mohammad Monirul Islam',photo:'photo.jpg',initials:'MI'};
+const IC={
+ wa:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M12 5.5a6.5 6.5 0 0 0-5.6 9.8L5.5 18.5l3.3-.9A6.5 6.5 0 1 0 12 5.5z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9.6 9.2c.3 2 2.3 4 4.4 4.6l1-1.1-1.5-.8-.6.5c-.8-.3-1.5-1-1.8-1.8l.5-.6-.8-1.5z" fill="#fff"/></svg>',
+ fb:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.2 20v-6.8h2.3l.4-2.7h-2.7V8.8c0-.8.3-1.3 1.4-1.3h1.4V5.1c-.3 0-1.1-.1-2-.1-2.1 0-3.5 1.3-3.5 3.6v2H8.2v2.7h2.3V20z" fill="#fff"/></svg>',
+ yt:'<svg viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M10 9l5.5 3-5.5 3z" fill="#fff"/></svg>',
+ li:'<svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="#0A66C2"/><text x="12" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Arial,sans-serif">in</text></svg>'};
+const SOC=[['WhatsApp','https://wa.me/8801343145082','+8801343145082',IC.wa],['Facebook','https://www.facebook.com/61585671624439','',IC.fb],['YouTube','https://youtube.com/@hmmonirulislam-h2e?si=0jH2YhYdVi8bMaLj','',IC.yt],['LinkedIn','https://www.linkedin.com/in/mohammad-monirul-islam25','',IC.li]];
+const creatorCard=()=>`<h2>${t('about')}</h2><div class="grp"><div class="gh"><span class="av"><span>${CREATOR.initials}</span><img src="${CREATOR.photo}" alt="" onerror="this.style.display='none'"></span><div><b dir="ltr">${CREATOR.name}</b><div class="mute">${t('student')}</div></div></div>${SOC.map(([n,u,sub,icn])=>`<a class="soc" href="${u}" target="_blank" rel="noopener noreferrer">${icn}<span class="grow"><b>${n}</b>${sub?`<div class="mute"><bdi dir="ltr">${sub}</bdi></div>`:''}</span><span class="mute">${ic('ext')}</span></a>`).join('')}</div>`;
+
+/* ===== joyful extras: streak + monthly insight ===== */
+function streak(){const ds=new Set(allTx().map(x=>x.date));let d=today();if(!ds.has(d))d=dAdd(d,-1);let n=0;while(ds.has(d)){n++;d=dAdd(d,-1)}return n}
+function insight(){const m0=today().slice(0,7),ex=S.expense.filter(e=>e.date.startsWith(m0)),tot=sum(ex);if(!tot)return'';const by={};ex.forEach(e=>by[e.cat]=(by[e.cat]||0)+e.amount);const[c,a]=Object.entries(by).sort((x,y)=>y[1]-x[1])[0];let s=t('_insTop').replace('{c}',nm(S.cats,c)).replace('{p}',Math.round(a/tot*100));const pv=monthExp(mAdd(m0,-1));if(pv>0){const p=Math.round((tot-pv)/pv*100);if(Math.abs(p)>=1)s+=' '+t(p>0?'_insUp':'_insDown').replace('{p}',Math.abs(p))}return s}
+function homeExtras(){const n=streak(),i=insight();return(n?`<div style="margin-bottom:8px"><span class="badge b-warn" style="font-size:13px;padding:3px 12px">${ic('flame')} ${n} ${t('streak')}</span></div>`:'')+(i?`<div class="mute" style="margin:0 0 10px">${ic('bulb')} ${esc(i)}</div>`:'')}
+const matchQ=x=>{if(!F.q)return true;const q=F.q.toLowerCase(),tg=x.tag?(D[TAGS[x.tag].k]||[]).join(' ').toLowerCase():'';return[(x.note||''),nm(S.cats,x.cat||''),nm(S.sources,x.src),tg].some(v=>v.toLowerCase().includes(q))};
+
+/* ===== Smart Assistant (rule-based, runs fully in the browser) ===== */
+const ND=v=>v.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+const SYN={c_breakfast:['nasta','nashta','নাশতা','ব্রেকফাস্ট','tea','চা','snacks','টিফিন'],c_travel:['rickshaw','রিকশা','bus','বাস','cng','taxi','ট্যাক্সি','uber','fare','ticket','টিকেট'],c_food:['lunch','dinner','meal','biryani','দুপুরের খাবার','রাতের খাবার'],c_study:['book','books','বই','খাতা','কলম','pen','exam','fee','tuition','টিউশন'],c_rent:['house rent','বাসা ভাড়া'],c_shop:['clothes','জামা','কাপড়'],c_bills:['bill','electricity','বিদ্যুৎ','wifi','internet','recharge','রিচার্জ'],c_transport:['fuel','petrol','পেট্রোল'],
+ s_mom:['mom','mother','mum','maa','ammu','amma','মা','মায়ের','আম্মু','আম্মা','আম্মুর'],s_dad:['dad','father','baba','abbu','আব্বু','বাবা','বাবার','আব্বার'],s_cash:['cash','নগদ'],s_bkash:['bkash','বিকাশ'],s_upi:['upi','gpay','phonepe','paytm'],s_friend:['friend','বন্ধু'],s_bank:['bank','ব্যাংক'],s_wallet:['wallet'],s_self:['salary','own','myself','self','নিজের','বেতন','freelance'],s_client:['client','ক্লায়েন্ট'],s_employer:['employer','boss','নিয়োগকর্তা'],s_gift:['gift','উপহার','eidi','সেলামি']};
+const tok=l=>l.split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+function aliases(name){const parts=name.toLowerCase().split(/\s*[·\/]\s*/).map(v=>v.trim()).filter(Boolean),out=new Set(parts);
+ Object.keys(D).filter(k=>/^[cs]_/.test(k)).forEach(k=>{const v=D[k].map(x=>x.toLowerCase());if(parts.some(p=>v.includes(p))){v.forEach(x=>out.add(x));(SYN[k]||[]).forEach(x=>out.add(x.toLowerCase()))}});return[...out]}
+function findBy(list,l){const w=tok(l);return list.find(x=>aliases(x.name).some(a=>a.includes(' ')?l.includes(a):w.some(k=>k===a||(a.length>=4&&k.startsWith(a)))))}
+const ASQ=['spent 100 on breakfast','dark mode','language hindi','show breakfast','receipt 1 page','who made this?'];
+let CH=[],LASTU='',AL='en';
+const ta=k=>{const d=D[k];return d?(d[LI[AL]]||d[0]):k};
+const detectAL=v=>/[\u0980-\u09FF]/.test(v)?'bn':/[\u0900-\u097F]/.test(v)?'hi':/[\u0600-\u06FF]/.test(v)?'ur':'en';
+const V_EXP=/(spent|spend|paid|bought|expense|cost|খরচ|কিনেছি|কিনলাম|দিয়েছি|দিলাম|खर्च|ख़र्च|खरीदा|खरीदी|خرچ|خریدا|خریدی)/;
+const V_INC=/(received|got\b|earned|income|salary|পেয়েছি|পেলাম|আয়|দিয়েছে|দিয়েছেন|দিলেন|मिले|मिला|कमाए|वेतन|ملے|ملا|کمائے|وصول)/;
+function runCmd(raw){
+ const q=ND(raw).trim(),l=q.toLowerCase(),has=r=>r.test(l);let m;AL=detectAL(raw);
+ const done=d=>ta('_a_done')+' · '+d;
+ if(has(/^(help|\?|সাহায্য|मदद|مدد)$/))return ta('_a_help');
+ m=q.match(/^(note|নোট|नोट|نوٹ)\s*[:：-]?\s*(.+)$/i);
+ if(m){const x=allTx()[0];if(!x)return ta('a_none');const o=S[x.kind].find(y=>y.id===x.id),old=o.note;o.note=m[2].trim().slice(0,200);save();render();toast(t('saved'),()=>{o.note=old;save();render()});return done(o.note)}
+ if(has(/((add|change|make|create|redesign|modify|implement)\s.*(feature|button|page|screen|colou?r|design|code)|source code|কোড|ডিজাইন\s*(বদল|পরিবর্তন)|ফিচার\s*(যোগ|যুক্ত)|রং\s*বদল)/))return ta('_a_unkCode');
+ /* built-in Q&A */
+ if(has(/(who\s+(made|created|built|developed|designed)|made\s+by|created\s+by|creator|কে\s*(বানিয়েছে|বানিয়েছেন|বানাল|বানালো|তৈরি)|তৈরি\s*করেছ|নির্মাতা|কার\s*তৈরি|किसने\s*बनाया|निर्माता|کس\s*نے\s*بنایا)/))return{m:ta('_qa_creator'),links:true};
+ if(has(/(benefit|advantage|why\s+(use|should)|সুবিধা|উপকার|কেন\s*ব্যবহার|फायदे|फ़ायदे|लाभ|فائدے|فوائد)/))return ta('_qa_benefits');
+ if(has(/(features?|what\s+can\s+(you|this|it)\s+do|ফিচার|বৈশিষ্ট্য|কী\s*কী\s*করত|কি\s*কি\s*করত|सुविधा|फीचर|क्या\s*कर\s*सक|خصوصیات|کیا\s*کر\s*سک)/))return ta('_qa_features');
+ if(has(/(privacy|\bsafe\b|secure|data\s+stored|নিরাপদ|গোপনীয়|সুরক্ষিত|सुरक्षित|निजी|محفوظ|پرائیویسی)/))return ta('_priv');
+ if(has(/^(hi|hello|hey|salam|হাই|হ্যালো|সালাম|আসসালামু\S*|নমস্কার|नमस्ते|हेलो|سلام)(\s|$|[!.,।])/))return ta('_a_hello');
+ if(has(/(thanks|thank you|ধন্যবাদ|শুক্রিয়া|शुक्रिया|धन्यवाद|شکریہ)/))return ta('_a_thx');
+ /* natural-language entry: "spent 100 on tea", "আজ ১০০ টাকা খরচ করেছি", "received 500 from mother" */
+ if(!/^(show|filter|find|search|list|budget|daily|দেখাও|দেখান|খুঁজুন|खोजें|दिखाओ|دکھائیں|تلاش)/i.test(l)&&!has(/(budget|বাজেট|बजट|بجٹ)/)){
+  const ex=V_EXP.test(l),inn=V_INC.test(l);
+  const kind=ex&&!inn?'expense':inn&&!ex?'income':ex&&inn?(/(received|got\b|earned|পেয়েছি|পেলাম|मिले|मिला|ملے|ملا)/.test(l)?'income':'expense'):null;
+  if(kind){
+   const q2=q.replace(/\d{4}-\d{2}-\d{2}/g,' ').replace(/(\d),(?=\d{3}(\D|$))/g,'$1'),nn=q2.match(/\d+(?:\.\d+)?/);
+   if(!nn)return /[?？]|কত|how much|what|क्या|कितना|کتنا|کیا/.test(l)?ta('todayExp')+': '+tkp(calc().todayExp):ta('_a_howmuch');
+   const amt=parseFloat(nn[0]);if(!(amt>0&&amt<1e12))return ta('_a_howmuch');
+   const dm=q.match(/\d{4}-\d{2}-\d{2}/);let date=today();if(dm&&vd(dm[0]))date=dm[0];else if(has(/(yesterday|গতকাল|গত কাল)/))date=dAdd(today(),-1);
+   const src=findBy(S.sources,l)||S.sources.find(x=>x.id===S.lastSrc)||S.sources[0];
+   const cat=kind==='expense'?(findBy(S.cats,l)||S.cats.find(x=>x.id===S.lastCat)||S.cats[0]):null;
+   if(!src||(kind==='expense'&&!cat))return ta('_a_unk');
+   const b={id:uid(),date,amount:r2(amt),src:src.id,note:raw.trim().slice(0,80)},list=kind==='expense'?'expense':'income';
+   if(kind==='expense'){b.cat=cat.id;S.lastCat=cat.id}S[list].push(b);S.lastSrc=src.id;save();render();
+   const when=date===today()?ta('todayW'):date===dAdd(today(),-1)?ta('yestW'):date;
+   return{m:`${ta('_a_added')} ${ta(kind==='expense'?'exp':'inc')} ${tkp(amt)} · ${kind==='expense'?cat.name+' · ':''}${src.name} · ${when}`,undo:()=>{S[list]=S[list].filter(x=>x.id!==b.id);save();render()}};
+  }}
+ const LW={bn:/(bangla|bengali|বাংলা|বাঙলা)/,en:/(english|ইংরেজি|ইংলিশ|अंग्रेज़ी|अंग्रेजी|انگریزی)/,hi:/(hindi|হিন্দি|हिन्दी|हिंदी|ہندی)/,ur:/(urdu|উর্দু|उर्दू|اردو)/,bi:/(bilingual|দ্বিভাষিক|দুই ভাষা|द्विभाषी|دو لسانی)/};
+ const hit=Object.keys(LW).find(k=>LW[k].test(l));
+ if(hit&&(/(language|lang|ভাষা|भाषा|زبان)/.test(l)||l.split(/\s+/).length<=2)){setLang(hit);return done(hit==='bi'?ta('bi'):LN[hit])}
+ if(has(/(theme|\bmode\b|থিম|মোড|थीम|मोड|تھیم)/)||l.split(/\s+/).length<=2){const v=has(/(dark|ডার্ক|অন্ধকার|डार्क|تاریک)/)?'dark':has(/(light|লাইট|হালকা|लाइट|روشن)/)?'light':has(/(auto|অটো|ऑटो|خودکار)/)?'':null;if(v!==null){S.theme=v;save();render();return done(ta(v||'auto'))}}
+ if(has(/(currency|symbol|কারেন্সি|মুদ্রা|সিম্বল|मुद्रा|सिम्बल|کرنسی)/)){let c=(q.match(/[৳₹$€£]/)||[])[0];if(!c){const W=[[/(taka|bdt|টাকা)/,'৳'],[/(rupee|inr|রুপি|रुपये|रुपया|روپے)/,'₹'],[/(dollar|usd|ডলার|डॉलर|ڈالر)/,'$'],[/(euro|eur|ইউরো|यूरो)/,'€'],[/(pound|gbp|পাউন্ড|पाउंड)/,'£']],w=W.find(a=>a[0].test(l));c=w&&w[1]}if(c){setCur(c);return done(c)}}
+ if(has(/(show all|all entries|সব এন্ট্রি|सभी एंट्री|تمام اندراجات)/)){RALL=true;go('report');return done(ta('showAll'))}
+ if(has(/(receipt|statement|রসিদ|রশিদ|रसीद|رسید)/)){M=today().slice(0,7);if(has(/(full|পূর্ণ|সম্পূর্ণ|पूरा|مکمل)/)){S.onePage=false;save();go('report');return done(ta('full'))}if(has(/(\b1\b|one|single|compact|এক|एक|ایک)/)){S.onePage=true;save();go('report');return done(ta('one'))}go('report');return done(ta('statement'))}
+ if(has(/(template|টেমপ্লেট|टेम्पलेट|ٹیمپلیٹ)/)&&has(/(export|download|backup|ডাউনলোড|এক্সপোর্ট|ব্যাকআপ|डाउनलोड)/)){doTpl();return done('template.json')}
+ if(has(/(backup|export|ব্যাকআপ|এক্সপোর্ট|बैकअप|एक्सपोर्ट|بیک اپ|ایکسپورٹ)/))return doExport().then(ok=>ok?ta('_a_dlok'):ta('_a_dlfail'));
+ if(has(/(budget|বাজেট|बजट|بجٹ|daily|দৈনিক|दैनिक|یومیہ)/)){const nn=q.match(/\d+(\.\d+)?/);if(nn){const n=parseFloat(nn[0]),c=findBy(S.cats,l),m0=today().slice(0,7);
+  if(has(/(daily|দৈনিক|दैनिक|یومیہ)/)){if(!c)return ta('_a_needcat');if(n>0)S.daily[c.id]=n;else delete S.daily[c.id];save();render();return done(c.name+' '+tkp(n)+'/day')}
+  S.budgets[m0]=S.budgets[m0]||{total:0,cats:{}};if(c){if(n>0)S.budgets[m0].cats[c.id]=n;else delete S.budgets[m0].cats[c.id]}else S.budgets[m0].total=n;save();render();return done((c?c.name+' ':'')+tkp(n))}}
+ if(has(/(clear|reset|মুছ|সাফ|हटा|صاف)/)&&has(/(filter|ফিল্টার|फ़िल्टर|फिल्टर|فلٹر)/)){F={month:'',cat:'',src:'',type:'',q:''};go('log');return done(ta('clear'))}
+ m=q.match(/^(?:show|filter|find|search|list|দেখাও|দেখান|খুঁজুন|খুঁজো|খোঁজ|दिखाओ|दिखाएँ|खोजें|دکھائیں|تلاش)\s+(?:me\s+)?(?:(?:category|source|for|of|ধরন|উৎস)\s+)?(.+)$/i);
+ if(m){const raw2=m[1].trim(),t0=raw2.toLowerCase();F={month:'',cat:'',src:'',type:'',q:''};
+  if(/^(income|আয়|आय|آمدنی)$/.test(t0))F.type='income';else if(/^(expenses?|খরচ|खर्च|اخراجات)$/.test(t0))F.type='expense';else if(/^(savings?|জমা|बचत|بچت)$/.test(t0))F.type='savings';
+  else if(/^(this month|এই মাস|इस महीने|اس ماہ)$/.test(t0))F.month=today().slice(0,7);else if(/^\d{4}-\d{2}$/.test(t0))F.month=t0;
+  else{const c=findBy(S.cats,t0),sr=findBy(S.sources,t0);if(c)F.cat=c.id;else if(sr)F.src=sr.id;else F.q=raw2}
+  go('log');return done(raw2)}
+ const NAV={home:/(home|হোম|होम|ہوم)/,log:/(\blog\b|লগ|लॉग|لاگ)/,budget:/(budget|বাজেট|बजट|بجٹ)/,wallets:/(wallets?|ওয়ালেট|वॉलेट|والٹ)/,settings:/(settings?|সেটিংস|सेटिंग्स|ترتیبات)/};
+ const nv=Object.keys(NAV).find(k=>NAV[k].test(l));
+ if(nv&&(/^(open|go|খুলুন|যাও|खोलें)/.test(l)||l.split(/\s+/).length===1)){go(nv);return done(ta(nv))}
+ LASTU=raw;return has(/(code|source|html|css|javascript|কোড|সোর্স|कोड)/)?ta('_a_unkCode'):ta('_a_unk');
+}
+function openAssist(){if(!CH.length)CH.push({r:'b',m:t('_a_hello')});drawAssist();setTimeout(()=>el('as_in')&&el('as_in').focus(),60)}
+function drawAssist(){
+ const keep=el('as_in')?el('as_in').value:'';
+ openSheet0(`<div class="gh"><span class="gi">${ic('spark')}</span><b>${t('assistant')}</b></div><div class="chat" id="chat">${CH.map((x,i)=>`<div class="msg ${x.r}">${esc(x.m)}${x.links?`<div class="lk">${SOC.map(([n,u,sub,icn])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${icn}<span>${n}</span></a>`).join('')}</div>`:''}${x.undo&&!x.used?`<div class="lk"><button onclick="asUndo(${i})">${ic('undo')} ${t('undo')}</button></div>`:''}</div>`).join('')}</div><div class="chips">${ASQ.map((c,i)=>`<button class="chip sug" onclick="asQuick(${i})">${esc(c)}</button>`).join('')}</div><div class="row" style="border:0"><input id="as_in" placeholder="${t('asPh')}" value="${esc(keep)}" onkeydown="if(event.key==='Enter')asSend()"><button class="btn s" onclick="asSend()" aria-label="send">${ic('send','flip')}</button></div><button class="btn s" style="margin-top:6px" onclick="copyPrompt()">${ic('copy')} ${t('copyPrompt')}</button>`);
+ const c=el('chat');c.scrollTop=c.scrollHeight}
+function asSend(){const i=el('as_in'),v=i.value.trim();if(!v)return;CH.push({r:'u',m:v});i.value='';drawAssist();
+ Promise.resolve().then(()=>runCmd(v)).catch(()=>ta('_a_unk')).then(r=>{const o=typeof r==='string'?{m:r}:r;CH.push({r:'b',...o});drawAssist();const n=el('as_in');if(n)n.focus()})}
+function asQuick(i){el('as_in').value=ASQ[i];asSend()}
+function asUndo(i){const x=CH[i];if(!x||!x.undo||x.used)return;x.undo();x.used=true;CH.push({r:'b',m:ta('_a_undone')});drawAssist()}
+function copyPrompt(){
+ const inp=el('as_in').value.trim()||LASTU||'(describe the change you want)';
+ const txt=`I have a single-file web app, index.html (Money / Taka Tracker): plain HTML + CSS + JavaScript, no backend, data in localStorage (key ${KEYS.cur}), Bangla / English / Hindi / Urdu with RTL, totals computed in one calc() function, wallets/sources, monthly budgets, JSON backup, and a one-page receipt. It is a personal budgeting tool, not a banking or payment app.\n\nPlease change it as follows: ${inp}\n\nKeep every existing feature, keep old saved data loading correctly (migrate if the format changes), stay a single file with no dependencies other than Google Fonts, and return the complete updated index.html.`;
+ let ok=false;try{navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),()=>{});ok=true}catch(e){}
+ if(!ok){el('as_in').value=txt;el('as_in').select()}
+}
 function go(v){view=v;render()}
 function render(){
  applyLang();
  el('app').innerHTML={home:vHome,log:vLog,budget:vBudget,wallets:vWallets,settings:vSettings,report:vReport}[view]();
  const T=(v,i)=>`<button class="t ${view===v?'on':''}" onclick="go('${v}')"><span>${i}</span>${tl(v)}</button>`;
- el('nav').innerHTML=T('home','🏠')+T('log','🧾')+`<button class="fab" onclick="openSheet('expense')" aria-label="+">+</button>`+T('budget','🎯')+T('wallets','👛');
+ el('nav').innerHTML=T('home',ic('home'))+T('log',ic('receipt'))+`<button class="fab" onclick="openSheet('expense')" aria-label="+">${ic('plus')}</button>`+T('budget',ic('target'))+T('wallets',ic('wallet'));
  window.scrollTo(0,0);
 }
 render();
