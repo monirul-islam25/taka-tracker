@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--f:system-ui,-apple-system,"Segoe UI","Hind Siliguri","Noto Sans Bengali","Nirmala UI","Noto Sans Devanagari","Noto Nastaliq Urdu","Noto Naskh Arabic",Tahoma,sans-serif;--bg:#f4f5f4;--card:#fff;--ink:#1b2320;--mute:#68746d;--line:#e2e6e3;--inc:#059669;--incbg:#dcf5ea;--exp:#e5533d;--expbg:#fde8e4;--sav:#2f5bea;--savbg:#e0e8fd;--warn:#b45309;--warnbg:#fef3c7}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111514;--card:#1b211f;--ink:#e8eeea;--mute:#93a099;--line:#2a3330;--inc:#34d399;--incbg:#12372b;--exp:#ff8a75;--expbg:#43221e;--sav:#7ea2ff;--savbg:#1c2b57;--warn:#fbbf24;--warnbg:#3a2e12}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#111514;--card:#1b211f;--ink:#e8eeea;--mute:#93a099;--line:#2a3330;--inc:#34d399;--incbg:#12372b;--exp:#ff8a75;--expbg:#43221e;--sav:#7ea2ff;--savbg:#1c2b57;--warn:#fbbf24;--warnbg:#3a2e12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1220;--card:#111a2b;--ink:#e6edf6;--mute:#8ea0b8;--line:#1f2c43;--inc:#34d399;--incbg:#12372b;--exp:#ff8a75;--expbg:#43221e;--sav:#7ea2ff;--savbg:#1c2b57;--warn:#fbbf24;--warnbg:#3a2e12}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1220;--card:#111a2b;--ink:#e6edf6;--mute:#8ea0b8;--line:#1f2c43;--inc:#34d399;--incbg:#12372b;--exp:#ff8a75;--expbg:#43221e;--sav:#7ea2ff;--savbg:#1c2b57;--warn:#fbbf24;--warnbg:#3a2e12}
 html[lang=bn]{--f:"Hind Siliguri","Noto Sans Bengali","Nirmala UI","Vrinda",system-ui,sans-serif}
 html[lang=hi]{--f:"Noto Sans Devanagari","Nirmala UI","Mangal",system-ui,sans-serif}
 html[lang=ur]{--f:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,serif}
@@ -58,7 +58,7 @@ label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 #toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline}
 .card{box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .card.t-inc{background:var(--incbg);border-color:transparent}.card.t-exp{background:var(--expbg);border-color:transparent}.card.t-sav{background:var(--savbg);border-color:transparent}
-.card.hero{background:linear-gradient(135deg,var(--card) 0%,var(--savbg) 100%)}
+.card.hero{background:linear-gradient(135deg,var(--card) 0%,var(--incbg) 100%);border-color:rgba(5,150,105,.25)}
 .b-warn{background:var(--warnbg);color:var(--warn)}
 .grow,.lblw{min-width:0;overflow-wrap:anywhere}.lblw{flex:1}
 .days span{border-radius:99px}.btn.s{white-space:normal;text-align:center}
@@ -79,6 +79,18 @@ nav .t .ic{width:22px;height:22px;display:block;margin:0 auto 2px}
 .btn .ic,.chip .ic{margin-inline-end:4px}
 .badge .ic{margin-inline-end:3px}.b-tag{background:var(--savbg);color:var(--sav)}
 .lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lk a,.lk button{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-size:13px;background:var(--card)}.lk svg{width:18px;height:18px}
+:root{font-variant-numeric:tabular-nums}
+h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}header>span{flex:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card{box-shadow:0 0 0 1px rgba(16,185,129,.05),0 10px 28px -14px rgba(16,185,129,.22)}:root:not([data-theme="light"]) .card.hero{background:linear-gradient(135deg,#111a2b 0%,rgba(16,185,129,.18) 100%);border-color:rgba(16,185,129,.3)}}
+:root[data-theme="dark"] .card{box-shadow:0 0 0 1px rgba(16,185,129,.05),0 10px 28px -14px rgba(16,185,129,.22)}:root[data-theme="dark"] .card.hero{background:linear-gradient(135deg,#111a2b 0%,rgba(16,185,129,.18) 100%);border-color:rgba(16,185,129,.3)}
+.hrow{display:flex;justify-content:space-between;align-items:center}.mbar{height:4px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.mbar i{display:block;height:100%;background:var(--inc)}.mbar i.warnc{background:var(--warn)}.mbar i.over{background:var(--exp)}.mbl{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:12px}
+.nb{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;font-size:13px;margin-bottom:8px;background:var(--savbg);color:var(--sav)}.nb span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nb button{background:none;border:0;color:inherit;font-weight:600;padding:2px 6px;flex:none}.nb.warnb{background:var(--warnbg);color:var(--warn)}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}.sc>*+*{border-top:1px solid var(--line)}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}.srow .si{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--savbg);color:var(--sav);flex:none}.srow .si .ic{width:18px;height:18px}
+.srow .st{flex:1;min-width:0}.srow .st b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srow .st small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.srow .sr{display:flex;align-items:center;gap:6px;flex:none;color:var(--mute)}
+.vp{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12px;color:var(--mute);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vp.ok{background:var(--incbg);color:var(--inc);border-color:transparent}.vp.wn{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.sd{padding:4px 14px 14px;background:var(--bg)}.srow.dz .si{background:var(--expbg);color:var(--exp)}.srow.dz b{color:var(--exp)}h2.dg{color:var(--exp)}
+.tg{width:44px;height:26px;border-radius:99px;border:0;background:var(--line);position:relative;padding:0;flex:none}.tg i{position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}.tg.on{background:var(--inc)}.tg.on i{inset-inline-start:21px}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.noprint,#toast,.ov,header,#app>*:not(#rc){display:none!important}html,body{background:#fff!important;padding:0!important}main{padding:0!important;max-width:none!important}#rc{border:0!important;margin:0!important}}
 </style>
 <style id="rcss"></style>
@@ -112,7 +124,7 @@ unrec:['Unrecorded','লেখা নেই','दर्ज नहीं','غیر
 savBal:['Savings balance','জমার হিসাব','बचत शेष','بچت بیلنس'],moveSav:['Move to savings','জমা করুন','बचत में डालें','بچت میں ڈالیں'],sources:['Sources / wallets','উৎস / ওয়ালেট','स्रोत / वॉलेट','ذرائع / والٹ'],cats:['Categories','ধরন','श्रेणियाँ','زمرے'],
 theme:['Theme','থিম','थीम','تھیم'],auto:['Auto','স্বয়ংক্রিয়','ऑटो','خودکار'],light:['Light','হালকা','लाइट','روشن'],dark:['Dark','গাঢ়','डार्क','تاریک'],
 name:['Display name','প্রদর্শন নাম','प्रदर्शित नाम','ظاہری نام'],lang:['Language','ভাষা','भाषा','زبان'],lang2:['Second language','দ্বিতীয় ভাষা','दूसरी भाषा','دوسری زبان'],bi:['Bilingual','দ্বিভাষিক','द्विभाषी','دو لسانی'],
-cur:['Currency symbol','মুদ্রার চিহ্ন','मुद्रा चिह्न','کرنسی کی علامت'],add:['Add','যোগ করুন','जोड़ें','شامل کریں'],newName:['New name','নতুন নাম','नया नाम','نیا نام'],
+cur:['Currency','মুদ্রা','मुद्रा','کرنسی'],add:['Add','যোগ করুন','जोड़ें','شامل کریں'],newName:['New name','নতুন নাম','नया नाम','نیا نام'],
 backup:['Backup & templates','ব্যাকআপ ও টেমপ্লেট','बैकअप और टेम्पलेट','بیک اپ اور ٹیمپلیٹ'],lastB:['Last backup','সর্বশেষ ব্যাকআপ','पिछला बैकअप','آخری بیک اپ'],never:['never','কখনো নয়','कभी नहीं','کبھی نہیں'],
 dlJson:['Download backup (.json)','ব্যাকআপ ডাউনলোড (.json)','बैकअप डाउनलोड (.json)','بیک اپ ڈاؤن لوڈ (.json)'],copy:['Copy','কপি','कॉपी','کاپی'],imp:['Import','ইমপোর্ট','इम्पोर्ट','امپورٹ'],valid:['Validate','যাচাই','जाँचें','تصدیق'],
 file:['Choose .json file','.json ফাইল বাছুন','.json फ़ाइल चुनें','.json فائل منتخب کریں'],dlTpl:['Download template','টেমপ্লেট ডাউনলোড','टेम्पलेट डाउनलोड','ٹیمپلیٹ ڈاؤن لوڈ'],
@@ -123,7 +135,7 @@ pdf:['Download PDF','PDF ডাউনলোড','PDF डाउनलोड','PDF
 copyTxt:['Copy summary','সারাংশ কপি','सारांश कॉपी','خلاصہ کاپی'],dlTxt:['Download summary (.txt)','সারাংশ ডাউনলোড (.txt)','सारांश डाउनलोड (.txt)','خلاصہ ڈاؤن لوڈ (.txt)'],
 items:['All entries','সব এন্ট্রি','सभी एंट्री','تمام اندراجات'],net:['Left from this month','এই মাসে বাকি','इस महीने बचा','اس ماہ کا بقیہ'],wNow:['Wallets now','ওয়ালেট এখন','वॉलेट अभी','والٹ اس وقت'],
 needAmt:['Enter an amount greater than 0.','০-এর বেশি পরিমাণ দিন।','0 से ज़्यादा राशि दें।','0 سے زیادہ رقم درج کریں۔'],noSav:['Not enough in savings.','জমায় এত টাকা নেই।','बचत में इतना नहीं है।','بچت میں اتنی رقم نہیں۔'],
-imported:['Imported','ইমপোর্ট হয়েছে','इम्पोर्ट हुआ','امپورٹ ہو گیا'],copied:['Copied','কপি হয়েছে','कॉपी हुआ','کاپی ہو گیا'],ok:['✓ Valid','✓ সঠিক','✓ सही','✓ درست'],
+imported:['Imported','ইমপোর্ট হয়েছে','इम्पोर्ट हुआ','امپورٹ ہو گیا'],copied:['Copied','কপি হয়েছে','कॉपी हुआ','کاپی ہو گیا'],ok:['Valid','সঠিক','सही','درست'],
 _priv:['Your data stays in this browser on this device (local storage). There is no server, account, bank link, PIN or OTP. Clearing browser data erases it, so download a backup regularly.','আপনার তথ্য শুধু এই ডিভাইসের ব্রাউজারে থাকে। কোনো সার্ভার, অ্যাকাউন্ট, ব্যাংক সংযোগ, পিন বা ওটিপি নেই। ব্রাউজার ডেটা মুছলে সব হারাবে, তাই নিয়মিত ব্যাকআপ নিন।','आपका डेटा सिर्फ़ इसी डिवाइस के ब्राउज़र में रहता है। कोई सर्वर, अकाउंट, बैंक लिंक, पिन या ओटीपी नहीं है। ब्राउज़र डेटा हटाने पर सब मिट जाएगा, इसलिए नियमित बैकअप लें।','آپ کا ڈیٹا صرف اسی ڈیوائس کے براؤزر میں رہتا ہے۔ کوئی سرور، اکاؤنٹ، بینک لنک، پن یا او ٹی پی نہیں ہے۔ براؤزر ڈیٹا صاف کرنے سے سب مٹ جائے گا، اس لیے باقاعدگی سے بیک اپ لیں۔'],
 _remind:['Time to back up your data (Settings → Backup).','ব্যাকআপ নেওয়ার সময় হয়েছে (সেটিংস → ব্যাকআপ)।','बैकअप लेने का समय है (सेटिंग्स → बैकअप)।','بیک اپ لینے کا وقت ہے (ترتیبات ← بیک اپ)۔'],
 _tpl:['A template holds sources, categories and budgets only, never transactions.','টেমপ্লেটে শুধু উৎস, ধরন ও বাজেট থাকে, লেনদেন নয়।','टेम्पलेट में सिर्फ़ स्रोत, श्रेणियाँ और बजट होते हैं, लेन-देन नहीं।','ٹیمپلیٹ میں صرف ذرائع، زمرے اور بجٹ ہوتے ہیں، لین دین نہیں۔'],
@@ -133,10 +145,10 @@ _demoB:['Demo data is loaded (sample entries). Reset to start with your own.','�
 _reset:['Delete ALL data on this device? Download a backup first.','এই ডিভাইসের সব তথ্য মুছবেন? আগে ব্যাকআপ নিন।','इस डिवाइस का सारा डेटा हटाएँ? पहले बैकअप लें।','اس ڈیوائس کا سارا ڈیٹا حذف کریں؟ پہلے بیک اپ لیں۔'],
 _inUse:['Entries use this. Move them to:','এন্ট্রি আছে। সেগুলো সরান:','एंट्री हैं। इन्हें यहाँ ले जाएँ:','اندراجات موجود ہیں۔ انہیں یہاں منتقل کریں:'],
 _welcome:['Welcome! Set up in 20 seconds.','স্বাগতম! ২০ সেকেন্ডে সেটআপ করুন।','स्वागत है! 20 सेकंड में सेटअप करें।','خوش آمدید! 20 سیکنڈ میں سیٹ اپ کریں۔'],
-p_student:['Student / Family (BD)','শিক্ষার্থী / পরিবার (বাংলাদেশ)','छात्र / परिवार (बांग्लादेश)','طالب علم / خاندان (بنگلہ دیش)'],p_friends:['Friends / India (INR)','বন্ধু / ভারত (INR)','दोस्त / भारत (INR)','دوست / بھارت (INR)'],
+p_student:['Student (BD)','শিক্ষার্থী (বাংলাদেশ)','छात्र (बांग्लादेश)','طالب علم (بنگلہ دیش)'],p_friends:['Friends / India (INR)','বন্ধু / ভারত (INR)','दोस्त / भारत (INR)','دوست / بھارت (INR)'],
 p_free:['Personal / Freelancer','ব্যক্তিগত / ফ্রিল্যান্সার','व्यक्तिगत / फ़्रीलांसर','ذاتی / فری لانسر'],p_blank:['Blank / Custom','ফাঁকা / নিজের মতো','खाली / कस्टम','خالی / حسب ضرورت'],
-s_mom:['Mother','আম্মু','माँ','امی'],s_dad:['Father','আব্বু','पिताजी','ابو'],s_cash:['Cash','নগদ','नकद','نقد'],s_bkash:['bKash','বিকাশ','bKash','bKash'],s_upi:['UPI','UPI','UPI','UPI'],s_friend:['Friend','বন্ধু','दोस्त','دوست'],s_bank:['Bank','ব্যাংক','बैंक','بینک'],s_wallet:['Mobile wallet','মোবাইল ওয়ালেট','मोबाइल वॉलेट','موبائل والٹ'],
-c_breakfast:['Breakfast','নাস্তা','नाश्ता','ناشتہ'],c_travel:['Travel','যাতায়াত','यात्रा','سفر'],c_study:['Study','পড়াশোনা','पढ़ाई','تعلیم'],c_rent:['Rent','ভাড়া','किराया','کرایہ'],c_other:['Other','অন্যান্য','अन्य','دیگر'],
+s_allowance:['Allowance','হাতখরচ','जेब खर्च','جیب خرچ'],s_family:['Family / Transfer','পরিবার / ট্রান্সফার','परिवार / ट्रांसफर','خاندان / ٹرانسفر'],s_cash:['Cash','নগদ','नकद','نقد'],s_upi:['UPI','UPI','UPI','UPI'],s_friend:['Friend','বন্ধু','दोस्त','دوست'],s_bank:['Bank','ব্যাংক','बैंक','بینک'],s_wallet:['Mobile wallet','মোবাইল ওয়ালেট','मोबाइल वॉलेट','موبائل والٹ'],
+c_breakfast:['Breakfast','নাস্তা','नाश्ता','ناشتہ'],c_travel:['Travel','যাতায়াত','यात्रा','سفر'],c_study:['Study','পড়াশোনা','पढ़ाई','تعلیم'],c_rent:['Rent','ভাড়া','किराया','کرایہ'],c_other:['Other','অন্যান্য','अन्य','دیگر'],c_transfer:['Transfer / Family','ট্রান্সফার / পরিবার','ट्रांसफर / परिवार','ٹرانسفر / خاندان'],
 c_food:['Food','খাবার','खाना','کھانا'],c_shop:['Shopping','কেনাকাটা','खरीदारी','خریداری'],c_bills:['Bills','বিল','बिल','بل'],c_transport:['Transport','পরিবহন','परिवहन','ٹرانسپورٹ'],c_work:['Work','কাজ','काम','کام'],
 s_self:['Self income / Own earning','নিজের আয়','खुद की कमाई','اپنی کمائی'],s_client:['Client','ক্লায়েন্ট','क्लाइंट','کلائنٹ'],s_employer:['Employer','নিয়োগকর্তা','नियोक्ता','آجر'],s_gift:['Gift','উপহার','उपहार','تحفہ'],s_other:['Other','অন্যান্য','अन्य','دیگر'],
 quick:['Quick add','দ্রুত যোগ','त्वरित जोड़ें','فوری شامل کریں'],newSrcPh:['Or type a new source','অথবা নতুন উৎসের নাম লিখুন','या नया स्रोत लिखें','یا نیا ذریعہ لکھیں'],
@@ -151,21 +163,31 @@ _credit:['Made by Mohammad Monirul Islam · Bangladeshi student','তৈরি: 
 _rtlNote:['Choosing Urdu switches the whole app to right-to-left. Numbers and amounts stay left-to-right.','উর্দু বেছে নিলে পুরো অ্যাপ ডান-থেকে-বামে হয়। সংখ্যা ও টাকার অঙ্ক বাম-থেকে-ডানে থাকে।','उर्दू चुनने पर पूरा ऐप दाएँ-से-बाएँ हो जाता है। संख्याएँ बाएँ-से-दाएँ रहती हैं।','اردو منتخب کرنے سے پوری ایپ دائیں سے بائیں ہو جاتی ہے۔ اعداد بائیں سے دائیں رہتے ہیں۔'],
 _insTop:['Top spend this month: {c} ({p}%).','এই মাসে সবচেয়ে বেশি খরচ: {c} ({p}%)।','इस महीने सबसे ज़्यादा खर्च: {c} ({p}%)।','اس ماہ سب سے زیادہ خرچ: {c} ({p}%)۔'],
 _insUp:['{p}% more than last month.','গত মাসের চেয়ে {p}% বেশি।','पिछले महीने से {p}% ज़्यादा।','پچھلے مہینے سے {p}% زیادہ۔'],_insDown:['{p}% less than last month.','গত মাসের চেয়ে {p}% কম।','पिछले महीने से {p}% कम।','پچھلے مہینے سے {p}% کم۔'],
-_a_done:['Done ✓','হয়ে গেছে ✓','हो गया ✓','ہو گیا ✓'],a_none:['No entries yet.','এখনো কোনো এন্ট্রি নেই।','अभी कोई एंट्री नहीं।','ابھی کوئی اندراج نہیں۔'],asPh:['Type a command…','কমান্ড লিখুন…','कमांड लिखें…','کمانڈ لکھیں…'],
-copyPrompt:['Copy prompt for code changes','কোড পরিবর্তনের জন্য প্রম্পট কপি করুন','कोड बदलाव के लिए प्रॉम्प्ट कॉपी करें','کوڈ تبدیلی کے لیے پرامپٹ کاپی کریں'],
+_a_done:['Done','হয়ে গেছে','हो गया','ہو گیا'],a_none:['No entries yet.','এখনো কোনো এন্ট্রি নেই।','अभी कोई एंट्री नहीं।','ابھی کوئی اندراج نہیں۔'],asPh:['Type a command…','কমান্ড লিখুন…','कमांड लिखें…','کمانڈ لکھیں…'],
 _a_hello:['Hi! Type a command, e.g. “dark mode”, “language Hindi”, “budget breakfast 1200”, “show breakfast”, “backup”. Type “help” for more.','হাই! একটি কমান্ড লিখুন, যেমন “dark mode”, “ভাষা হিন্দি”, “budget breakfast 1200”, “show breakfast”, “backup”। আরও জানতে “help” লিখুন।','नमस्ते! कमांड लिखें, जैसे “dark mode”, “भाषा हिन्दी”, “budget breakfast 1200”, “show breakfast”, “backup”। और जानने के लिए “help” लिखें।','سلام! کوئی کمانڈ لکھیں، مثلاً “dark mode”، “زبان اردو”، “budget breakfast 1200”، “show breakfast”، “backup”۔ مزید کے لیے “help” لکھیں۔'],
-_a_help:['Try:\n• spent 100 on breakfast · আজ ১০০ টাকা খরচ\n• received 500 from mother\n• show breakfast · search rickshaw · clear filters\n• budget 5000 · budget breakfast 1200 · daily breakfast 100\n• dark / light · language hindi · currency ₹\n• note … (edits the latest entry)\n• receipt 1 page · show all entries\n• backup · template\n• who made this? · features · benefits','চেষ্টা করুন:\n• আজ ১০০ টাকা খরচ করেছি · spent 100 on breakfast\n• আম্মু দিয়েছে ৫০০ টাকা\n• show breakfast · search rickshaw · clear filters\n• budget 5000 · budget breakfast 1200 · daily breakfast 100\n• dark / light · ভাষা হিন্দি · currency ₹\n• নোট … (সর্বশেষ এন্ট্রির নোট)\n• receipt 1 page · show all entries\n• backup · template\n• কে বানিয়েছে? · ফিচার · সুবিধা','आज़माएँ:\n• spent 100 on breakfast\n• received 500 from mother\n• show breakfast · search rickshaw · clear filters\n• budget 5000 · budget breakfast 1200 · daily breakfast 100\n• dark / light · भाषा हिन्दी · currency ₹\n• note … (ताज़ा एंट्री का नोट)\n• receipt 1 page · show all entries\n• backup · template\n• किसने बनाया? · सुविधाएँ · फायदे','آزمائیں:\n• spent 100 on breakfast\n• received 500 from mother\n• show breakfast · search rickshaw · clear filters\n• budget 5000 · budget breakfast 1200 · daily breakfast 100\n• dark / light · زبان اردو · currency ₹\n• note … (تازہ اندراج کا نوٹ)\n• receipt 1 page · show all entries\n• backup · template\n• کس نے بنایا؟ · خصوصیات · فائدے'],
+_a_help:['Try:\n• spent 100 on breakfast · আজ ১০০ টাকা খরচ\n• received 500 from allowance\n• what’s today’s expense?\n• show breakfast · search rickshaw · clear filters\n• budget 5000 · budget breakfast 1200 · daily breakfast 100\n• dark / light · language hindi · currency INR\n• note … (edits the latest entry)\n• receipt 1 page · show all entries\n• backup · template\n• who made this? · features · benefits','চেষ্টা করুন:\n• আজ ১০০ টাকা খরচ করেছি · spent 100 on breakfast\n• হাতখরচ পেয়েছি ৫০০ টাকা\n• আজকের খরচ কত?\n• show breakfast · search rickshaw · clear filters\n• budget 5000 · budget breakfast 1200 · daily breakfast 100\n• dark / light · ভাষা হিন্দি · currency INR\n• নোট … (সর্বশেষ এন্ট্রির নোট)\n• receipt 1 page · show all entries\n• backup · template\n• কে বানিয়েছে? · ফিচার · সুবিধা','आज़माएँ:\n• spent 100 on breakfast\n• received 500 from allowance\n• आज का खर्च कितना?\n• show breakfast · search rickshaw · clear filters\n• budget 5000 · budget breakfast 1200 · daily breakfast 100\n• dark / light · भाषा हिन्दी · currency INR\n• note … (ताज़ा एंट्री का नोट)\n• receipt 1 page · show all entries\n• backup · template\n• किसने बनाया? · सुविधाएँ · फायदे','آزمائیں:\n• spent 100 on breakfast\n• received 500 from allowance\n• آج کا خرچ کتنا؟\n• show breakfast · search rickshaw · clear filters\n• budget 5000 · budget breakfast 1200 · daily breakfast 100\n• dark / light · زبان اردو · currency INR\n• note … (تازہ اندراج کا نوٹ)\n• receipt 1 page · show all entries\n• backup · template\n• کس نے بنایا؟ · خصوصیات · فائدے'],
 _a_unk:['I didn’t catch that. Type “help” to see what I can do.','বুঝতে পারিনি। কী কী করতে পারি দেখতে “help” লিখুন।','समझ नहीं आया। मैं क्या कर सकता हूँ, यह देखने के लिए “help” लिखें।','سمجھ نہیں آیا۔ میں کیا کر سکتا ہوں، دیکھنے کے لیے “help” لکھیں۔'],
-_a_unkCode:['That sounds like a code change. Tap “Copy prompt for code changes” below and paste it into your AI coding tool.','এটা কোড পরিবর্তনের মতো। নিচের “কোড পরিবর্তনের জন্য প্রম্পট কপি করুন” চেপে আপনার AI টুলে পেস্ট করুন।','यह कोड बदलाव जैसा है। नीचे “कोड बदलाव के लिए प्रॉम्प्ट कॉपी करें” दबाकर अपने AI टूल में पेस्ट करें।','یہ کوڈ تبدیلی لگتی ہے۔ نیچے “کوڈ تبدیلی کے لیے پرامپٹ کاپی کریں” دبا کر اپنے AI ٹول میں پیسٹ کریں۔'],
 _a_needcat:['Which category? e.g. “daily breakfast 100”.','কোন ধরন? যেমন “daily breakfast 100”।','कौन-सी श्रेणी? जैसे “daily breakfast 100”।','کون سا زمرہ؟ مثلاً “daily breakfast 100”۔'],
 _qa_creator:['This app was created by Mohammad Monirul Islam, a Bangladeshi student. You can reach him on WhatsApp +8801343145082, Facebook, YouTube or LinkedIn (tap the links below).','এই অ্যাপটি তৈরি করেছেন Mohammad Monirul Islam, একজন বাংলাদেশি শিক্ষার্থী। যোগাযোগ: WhatsApp +8801343145082, Facebook, YouTube বা LinkedIn (নিচের লিংকে চাপুন)।','यह ऐप Mohammad Monirul Islam ने बनाया है, जो एक बांग्लादेशी छात्र हैं। संपर्क: WhatsApp +8801343145082, Facebook, YouTube या LinkedIn (नीचे दिए लिंक दबाएँ)।','یہ ایپ Mohammad Monirul Islam نے بنائی ہے، جو ایک بنگلہ دیشی طالب علم ہیں۔ رابطہ: WhatsApp +8801343145082، Facebook، YouTube یا LinkedIn (نیچے دیے لنک دبائیں)۔'],
-_qa_benefits:['• Private: your data stays on your device\n• One clear balance: Income − Expense − Savings\n• Track money by source (Mother, Father, Cash, bKash, own earning…)\n• Monthly budgets and daily targets\n• Bangla, English, Hindi and Urdu, including right-to-left\n• One-page receipt as PDF, PNG or text\n• Free, no account, works offline','• গোপনীয়: আপনার তথ্য শুধু আপনার ডিভাইসে থাকে\n• একটাই পরিষ্কার হিসাব: আয় − খরচ − জমা\n• উৎস অনুযায়ী টাকার হিসাব (আম্মু, আব্বু, নগদ, বিকাশ, নিজের আয়…)\n• মাসিক বাজেট ও দৈনিক লক্ষ্য\n• বাংলা, ইংরেজি, হিন্দি ও উর্দু (ডান-থেকে-বামেও)\n• এক পৃষ্ঠার রসিদ: PDF, PNG বা টেক্সট\n• বিনামূল্যে, অ্যাকাউন্ট লাগে না, অফলাইনেও চলে','• निजी: आपका डेटा सिर्फ़ आपके डिवाइस पर रहता है\n• एक साफ़ हिसाब: आय − खर्च − बचत\n• स्रोत के अनुसार पैसे का हिसाब (माँ, पिताजी, नकद, bKash, खुद की कमाई…)\n• मासिक बजट और दैनिक लक्ष्य\n• बांग्ला, अंग्रेज़ी, हिन्दी और उर्दू (दाएँ-से-बाएँ सहित)\n• एक पेज की रसीद: PDF, PNG या टेक्स्ट\n• मुफ़्त, अकाउंट नहीं चाहिए, ऑफ़लाइन भी चलता है','• نجی: آپ کا ڈیٹا صرف آپ کے ڈیوائس پر رہتا ہے\n• ایک واضح حساب: آمدنی − اخراجات − بچت\n• ذرائع کے مطابق رقم کا حساب (امی، ابو، نقد، bKash، اپنی کمائی…)\n• ماہانہ بجٹ اور یومیہ اہداف\n• بنگلہ، انگریزی، ہندی اور اردو (دائیں سے بائیں سمیت)\n• ایک صفحے کی رسید: PDF، PNG یا ٹیکسٹ\n• مفت، اکاؤنٹ کی ضرورت نہیں، آف لائن بھی چلتی ہے'],
+_qa_benefits:['• Private: your data stays on your device\n• One clear balance: Income − Expense − Savings\n• Track money by source (Allowance, Cash, Mobile wallet, own earning…)\n• Monthly budgets and daily targets\n• Bangla, English, Hindi and Urdu, including right-to-left\n• One-page receipt as PDF, PNG or text\n• Free, no account, works offline','• গোপনীয়: আপনার তথ্য শুধু আপনার ডিভাইসে থাকে\n• একটাই পরিষ্কার হিসাব: আয় − খরচ − জমা\n• উৎস অনুযায়ী টাকার হিসাব (হাতখরচ, নগদ, মোবাইল ওয়ালেট, নিজের আয়…)\n• মাসিক বাজেট ও দৈনিক লক্ষ্য\n• বাংলা, ইংরেজি, হিন্দি ও উর্দু (ডান-থেকে-বামেও)\n• এক পৃষ্ঠার রসিদ: PDF, PNG বা টেক্সট\n• বিনামূল্যে, অ্যাকাউন্ট লাগে না, অফলাইনেও চলে','• निजी: आपका डेटा सिर्फ़ आपके डिवाइस पर रहता है\n• एक साफ़ हिसाब: आय − खर्च − बचत\n• स्रोत के अनुसार पैसे का हिसाब (जेब खर्च, नकद, मोबाइल वॉलेट, खुद की कमाई…)\n• मासिक बजट और दैनिक लक्ष्य\n• बांग्ला, अंग्रेज़ी, हिन्दी और उर्दू (दाएँ-से-बाएँ सहित)\n• एक पेज की रसीद: PDF, PNG या टेक्स्ट\n• मुफ़्त, अकाउंट नहीं चाहिए, ऑफ़लाइन भी चलता है','• نجی: آپ کا ڈیٹا صرف آپ کے ڈیوائس پر رہتا ہے\n• ایک واضح حساب: آمدنی − اخراجات − بچت\n• ذرائع کے مطابق رقم کا حساب (جیب خرچ، نقد، موبائل والٹ، اپنی کمائی…)\n• ماہانہ بجٹ اور یومیہ اہداف\n• بنگلہ، انگریزی، ہندی اور اردو (دائیں سے بائیں سمیت)\n• ایک صفحے کی رسید: PDF، PNG یا ٹیکسٹ\n• مفت، اکاؤنٹ کی ضرورت نہیں، آف لائن بھی چلتی ہے'],
 _qa_features:['Features:\n• Home dashboard: balance, income, expense, savings, today’s spending\n• Log with filters and search\n• Monthly budgets and daily targets\n• Wallets per source, including self income\n• Savings, tags (Essential / Treat / Study), streak and monthly insight\n• One-page monthly receipt (PDF / PNG / text)\n• JSON backup, import and templates\n• 4 languages with RTL, dark / light theme\n• This assistant: try “spent 100 on breakfast”','ফিচার:\n• হোম ড্যাশবোর্ড: অবশিষ্ট টাকা, আয়, খরচ, জমা, আজকের খরচ\n• ফিল্টার ও সার্চসহ লগ\n• মাসিক বাজেট ও দৈনিক লক্ষ্য\n• উৎস অনুযায়ী ওয়ালেট, নিজের আয়সহ\n• জমা, ট্যাগ (প্রয়োজনীয় / ট্রিট / পড়াশোনা), স্ট্রিক ও মাসিক ইনসাইট\n• এক পৃষ্ঠার মাসিক রসিদ (PDF / PNG / টেক্সট)\n• JSON ব্যাকআপ, ইমপোর্ট ও টেমপ্লেট\n• ৪টি ভাষা ও RTL, ডার্ক / লাইট থিম\n• এই সহকারী: লিখুন “আজ ১০০ টাকা নাস্তা খরচ”','सुविधाएँ:\n• होम डैशबोर्ड: शेष राशि, आय, खर्च, बचत, आज का खर्च\n• फ़िल्टर और खोज के साथ लॉग\n• मासिक बजट और दैनिक लक्ष्य\n• स्रोत के अनुसार वॉलेट, खुद की कमाई सहित\n• बचत, टैग (ज़रूरी / ट्रीट / पढ़ाई), स्ट्रीक और मासिक इनसाइट\n• एक पेज की मासिक रसीद (PDF / PNG / टेक्स्ट)\n• JSON बैकअप, इम्पोर्ट और टेम्पलेट\n• 4 भाषाएँ और RTL, डार्क / लाइट थीम\n• यह सहायक: लिखें “spent 100 on breakfast”','خصوصیات:\n• ہوم ڈیش بورڈ: بقیہ رقم، آمدنی، اخراجات، بچت، آج کا خرچ\n• فلٹر اور تلاش کے ساتھ لاگ\n• ماہانہ بجٹ اور یومیہ اہداف\n• ذرائع کے مطابق والٹ، اپنی کمائی سمیت\n• بچت، ٹیگز (ضروری / ٹریٹ / تعلیم)، اسٹریک اور ماہانہ جھلک\n• ایک صفحے کی ماہانہ رسید (PDF / PNG / ٹیکسٹ)\n• JSON بیک اپ، امپورٹ اور ٹیمپلیٹ\n• 4 زبانیں اور RTL، ڈارک / لائٹ تھیم\n• یہ اسسٹنٹ: لکھیں “spent 100 on breakfast”'],
-_a_added:['Added ✓','যোগ হয়েছে ✓','जोड़ा गया ✓','شامل ہو گیا ✓'],todayW:['today','আজ','आज','آج'],yestW:['yesterday','গতকাল','कल','کل'],
+_a_added:['Added','যোগ হয়েছে','जोड़ा गया','شامل ہو گیا'],todayW:['today','আজ','आज','آج'],yestW:['yesterday','গতকাল','कल','کل'],
 _a_howmuch:['How much? e.g. “spent 100 on breakfast”.','কত টাকা? যেমন “আজ ১০০ টাকা নাস্তা খরচ করেছি”।','कितना? जैसे “spent 100 on breakfast”।','کتنا؟ مثلاً “spent 100 on breakfast”۔'],
-_a_undone:['Undone ✓','ফিরিয়ে নেওয়া হয়েছে ✓','वापस कर दिया ✓','واپس کر دیا ✓'],_a_thx:['You’re welcome!','স্বাগতম!','आपका स्वागत है!','خوش آمدید!'],
+_a_undone:['Undone','ফিরিয়ে নেওয়া হয়েছে','वापस कर दिया','واپس کر دیا'],_a_thx:['You’re welcome!','স্বাগতম!','आपका स्वागत है!','خوش آمدید!'],
 _a_dlok:['Backup downloaded (.json).','ব্যাকআপ ডাউনলোড হয়েছে (.json)।','बैकअप डाउनलोड हुआ (.json)।','بیک اپ ڈاؤن لوڈ ہو گیا (.json)۔'],_a_dlfail:['Download was blocked. Open Settings → Backup and use Copy.','ডাউনলোড আটকে গেছে। সেটিংস → ব্যাকআপ থেকে কপি করুন।','डाउनलोड रुक गया। सेटिंग्स → बैकअप से कॉपी करें।','ڈاؤن لوڈ بلاک ہو گیا۔ ترتیبات ← بیک اپ سے کاپی کریں۔'],
 search:['Search','খুঁজুন','खोजें','تلاش'],
+grpProfile:['Profile & Language','প্রোফাইল ও ভাষা','प्रोफ़ाइल और भाषा','پروفائل اور زبان'],grpCur:['Currency & Receipt','মুদ্রা ও রসিদ','मुद्रा और रसीद','کرنسی اور رسید'],grpApp:['Appearance & Privacy','চেহারা ও গোপনীয়তা','रूप और गोपनीयता','ظاہری شکل اور رازداری'],grpStore:['Storage, Backup & Feedback','স্টোরেজ, ব্যাকআপ ও মতামত','स्टोरेज, बैकअप और फ़ीडबैक','اسٹوریج، بیک اپ اور فیڈبیک'],
+numdate:['Number & date format','সংখ্যা ও তারিখের ধরন','संख्या और तारीख़ प्रारूप','اعداد اور تاریخ کی شکل'],digits:['Digits','অঙ্ক','अंक','ہندسے'],digW:['Western digits','ইংরেজি অঙ্ক','अंग्रेज़ी अंक','انگریزی ہندسے'],digN:['Local digits','স্থানীয় অঙ্ক','स्थानीय अंक','مقامی ہندسے'],dShort:['Short date','সংক্ষিপ্ত তারিখ','छोटी तारीख़','مختصر تاریخ'],
+alertT:['Budget alert threshold','বাজেট সতর্কতার সীমা','बजट अलर्ट सीमा','بجٹ الرٹ کی حد'],alertSub:['Highlight when monthly spending reaches this level','মাসিক খরচ এই স্তরে পৌঁছালে চিহ্নিত করুন','मासिक खर्च इस स्तर पर पहुँचे तो उजागर करें','ماہانہ خرچ اس سطح پر پہنچے تو نمایاں کریں'],
+hideBal:['Hide balances on open','খুললে ব্যালেন্স লুকান','खोलने पर बैलेंस छिपाएँ','کھولنے پر بیلنس چھپائیں'],hideSub:['Tap the eye on Home to reveal','দেখতে হোমের চোখ আইকনে চাপুন','दिखाने के लिए होम पर आँख दबाएँ','دیکھنے کے لیے ہوم پر آنکھ دبائیں'],
+manage:['Categories & Wallets','ধরন ও ওয়ালেট','श्रेणियाँ और वॉलेट','زمرے اور والٹ'],privacy:['Privacy','গোপনীয়তা','गोपनीयता','رازداری'],restore:['Restore & templates','রিস্টোর ও টেমপ্লেট','रीस्टोर और टेम्पलेट','بحالی اور ٹیمپلیٹ'],
+demoLoad:['Load demo data','ডেমো ডেটা লোড করুন','डेमो डेटा लोड करें','ڈیمو ڈیٹا لوڈ کریں'],demoClear:['Clear demo data','ডেমো ডেটা মুছুন','डेमो डेटा हटाएँ','ڈیمو ڈیٹا صاف کریں'],demoSub:['Sample entries labelled “Sample”','“Sample” চিহ্নিত নমুনা এন্ট্রি','“Sample” चिह्नित नमूना एंट्री','“Sample” کے نشان والے نمونہ اندراجات'],
+feedback:['Send feedback / ideas','মতামত / আইডিয়া পাঠান','सुझाव / आइडिया भेजें','رائے / آئیڈیاز بھیجیں'],fbSub:['Ideas, problems, suggestions','আইডিয়া, সমস্যা, পরামর্শ','आइडिया, समस्याएँ, सुझाव','آئیڈیاز، مسائل، تجاویز'],fbSoon:['Feedback form coming soon.','মতামত ফর্ম শীঘ্রই আসছে।','फ़ीडबैक फ़ॉर्म जल्द आ रहा है।','فیڈبیک فارم جلد آ رہا ہے۔'],
+danger:['Danger zone','বিপজ্জনক এলাকা','जोखिम क्षेत्र','خطرناک حصہ'],_resetS:['Erase all data on this device','এই ডিভাইসের সব তথ্য মুছুন','इस डिवाइस का सारा डेटा मिटाएँ','اس ڈیوائس کا سارا ڈیٹا مٹائیں'],
+_demoS:['Demo data loaded','ডেমো ডেটা লোড করা আছে','डेमो डेटा लोड है','ڈیمو ڈیٹا لوڈ ہے'],_remindS:['Time to back up your data','ব্যাকআপ নেওয়ার সময়','बैकअप लेने का समय','بیک اپ کا وقت'],clr:['Clear','মুছুন','हटाएँ','صاف کریں'],custom:['Custom','কাস্টম','कस्टम','حسب ضرورت'],
+_dlBlocked:['Download blocked. Use Copy and save the text in a file.','ডাউনলোড আটকে গেছে। কপি করে ফাইলে সেভ করুন।','डाउनलोड रुक गया। कॉपी करके फ़ाइल में सहेजें।','ڈاؤن لوڈ بلاک ہو گیا۔ کاپی کر کے فائل میں محفوظ کریں۔'],
+close:['Close','বন্ধ করুন','बंद करें','بند کریں'],open:['Open','খুলুন','खोलें','کھولیں'],
+_fbLocal:['Opened from a local file: if the link is blocked, copy it or open it here.','লোকাল ফাইল থেকে খোলা হয়েছে: লিংক আটকে গেলে এখানে কপি করুন বা খুলুন।','लोकल फ़ाइल से खोला गया: लिंक रुके तो यहाँ कॉपी करें या खोलें।','لوکل فائل سے کھولا گیا: لنک بلاک ہو تو یہاں کاپی کریں یا کھولیں۔'],
 _popup:['Pop-up blocked. The receipt was downloaded as an .html file: open it and print.','পপ-আপ আটকে গেছে। রসিদ .html ফাইল হিসেবে ডাউনলোড হয়েছে: খুলে প্রিন্ট করুন।','पॉप-अप रुक गया। रसीद .html फ़ाइल के रूप में डाउनलोड हुई: खोलकर प्रिंट करें।','پاپ اپ بلاک ہو گیا۔ رسید .html فائل کے طور پر ڈاؤن لوڈ ہو گئی: کھول کر پرنٹ کریں۔']
 };
 const LI={en:0,bn:1,hi:2,ur:3},LN={bn:'বাংলা',en:'English',hi:'हिन्दी',ur:'اردو'},LOC={en:'en-GB',bn:'bn-BD',hi:'hi-IN',ur:'ur-PK'};
@@ -176,6 +198,12 @@ function t(k){const d=D[k];if(!d)return k;let s=d[LI[prim()]]||d[0];if(S.langMod
 const t1=k=>{const d=D[k];return d?(d[LI[prim()]]||d[0]):k};
 const tl=k=>{if(S.langMode!=='bi')return esc(t(k));const d=D[k];if(!d)return esc(k);const a=d[0],b=d[LI[S.lang2]]||a;return b===a?esc(a):esc(a)+'<small>'+esc(b)+'</small>'};
 const IP={
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+eyeOff:'<path d="M3 3l18 18"/><path d="M10.600 6.100A9.500 9.500 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.200 3.800M6.500 6.700C3.700 8.500 2 12 2 12s4 7 10 7c1.600 0 3-.4 4.300-1"/><path d="M9.900 9.900a3 3 0 0 0 4.200 4.200"/>',
+bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+hash:'<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
 home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
 receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',
@@ -217,13 +245,13 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>ymd(new Date());
 const dAdd=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))};
 const mAdd=(m,n)=>{const[y,mm]=m.split('-').map(Number);const d=new Date(y,mm-1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
-const lc=()=>LOC[prim()]+'-u-nu-latn';
+const lc=()=>LOC[prim()]+(S.numNative?'':'-u-nu-latn');
 const mLabel=m=>{const[y,mm]=m.split('-').map(Number);return new Date(y,mm-1,1).toLocaleDateString(lc(),{month:'long',year:'numeric'})};
-const fd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(lc(),{day:'numeric',month:'short'})};
+const fd=s=>{if(S.dateFmt==='iso')return s;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(lc(),{day:'numeric',month:'short'})};
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r2=n=>Math.round(n*100)/100;
-const tkp=n=>S.cur+r2(Math.abs(n)).toLocaleString('en-US');
+const tkp=n=>sym()+r2(Math.abs(n)).toLocaleString(S.numNative?LOC[prim()]:'en-US');
 const sgp=n=>(n<0?'−':'')+tkp(n);
 const tk=n=>`<bdi dir="ltr">${esc(tkp(n))}</bdi>`;
 const sg=n=>`<bdi dir="ltr">${esc(sgp(n))}</bdi>`;
@@ -234,7 +262,10 @@ const nm=(l,id)=>(l.find(x=>x.id===id)||{name:'—'}).name;
 
 /* ===== state, versioned storage, migration ===== */
 const KEYS={cur:'money_tracker_v3',old:['taka_tracker_v2','taka_tracker_v1']};
-const def=()=>({v:3,name:'',langMode:'en',lang2:'bn',cur:'৳',onboarded:false,demo:false,sources:[],cats:[],budgets:{},daily:{},income:[],expense:[],savings:[],lastSrc:'',lastCat:'',lastBackup:null,theme:'',onePage:true});
+const CODES=['BDT','INR','USD','EUR','GBP'],CSYM={BDT:'৳',INR:'₹',USD:'$',EUR:'€',GBP:'£'},LEG={'৳':'BDT','₹':'INR','$':'USD','€':'EUR','£':'GBP'};
+const normCur=v=>{v=String(v==null?'':v).trim();if(!v)return'BDT';const u=v.toUpperCase();if(CODES.includes(u))return u;if(LEG[v])return LEG[v];return v.slice(0,4)};
+const sym=()=>CSYM[S.cur]||S.cur;
+const def=()=>({v:3,name:'',langMode:'en',lang2:'bn',cur:'BDT',onboarded:false,demo:false,sources:[],cats:[],budgets:{},daily:{},income:[],expense:[],savings:[],lastSrc:'',lastCat:'',lastBackup:null,theme:'',onePage:true,alertPct:80,numNative:false,dateFmt:'short',hideBal:false,bkSnooze:0});
 function vd(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const[y,m,d]=s.split('-').map(Number),x=new Date(y,m-1,d);return x.getFullYear()===y&&x.getMonth()===m-1&&x.getDate()===d}
 /* strict validation + whitelist sanitising: returns {e:[errors]} or {c:cleanState} */
 function parse(o){
@@ -263,10 +294,10 @@ function parse(o){
   if(!/^\d{4}-\d{2}$/.test(m)||!b||typeof b!=='object'||!(b.total>=0)||!isFinite(b.total)){e.push('budget '+m);continue}
   const cs={};for(const[c,v]of Object.entries(b.cats||{})){if(cid.has(c)&&v>0&&isFinite(v))cs[c]=v;else e.push('budget '+m+' category')}C.budgets[m]={total:b.total,cats:cs}}}
  if(o2.daily!=null){if(typeof o2.daily!=='object'||Array.isArray(o2.daily))e.push('daily invalid');else for(const[c,v]of Object.entries(o2.daily)){if(cid.has(c)&&v>0&&isFinite(v))C.daily[c]=v;else e.push('daily '+c)}}
- if(typeof o2.name==='string')C.name=o2.name.slice(0,40);if(typeof o2.onePage==='boolean')C.onePage=o2.onePage;
+ if(typeof o2.name==='string')C.name=o2.name.slice(0,40);if(typeof o2.onePage==='boolean')C.onePage=o2.onePage;if(typeof o2.hideBal==='boolean')C.hideBal=o2.hideBal;if(typeof o2.numNative==='boolean')C.numNative=o2.numNative;if(o2.dateFmt==='iso'||o2.dateFmt==='short')C.dateFmt=o2.dateFmt;if(Number.isInteger(o2.alertPct)&&o2.alertPct>0&&o2.alertPct<=100)C.alertPct=o2.alertPct;if(typeof o2.bkSnooze==='number'&&isFinite(o2.bkSnooze))C.bkSnooze=o2.bkSnooze;
  if(['bn','en','hi','ur','bi'].includes(o2.langMode))C.langMode=o2.langMode;
  if(['bn','hi','ur'].includes(o2.lang2))C.lang2=o2.lang2;
- if(typeof o2.cur==='string'&&o2.cur.length<=4)C.cur=o2.cur;
+ C.cur=normCur(o2.cur);
  if(['','light','dark'].includes(o2.theme))C.theme=o2.theme;
  if(typeof o2.lastBackup==='string'&&!isNaN(Date.parse(o2.lastBackup)))C.lastBackup=o2.lastBackup;
  C.lastSrc=sid.has(o2.lastSrc)?o2.lastSrc:(C.sources[0]||{}).id||'';C.lastCat=cid.has(o2.lastCat)?o2.lastCat:(C.cats[0]||{}).id||'';
@@ -277,13 +308,13 @@ let S=null,storeOK=true;
 try{
  const cur=localStorage.getItem(KEYS.cur);
  if(cur){const r=parse(JSON.parse(cur));if(r.c)S=r.c}
- else for(const k of KEYS.old){const raw=localStorage.getItem(k);if(!raw)continue;const r=parse(JSON.parse(raw));if(r.c){S=r.c;S.langMode='bi';S.lang2='bn';S.cur='৳';break}}
+ else for(const k of KEYS.old){const raw=localStorage.getItem(k);if(!raw)continue;const r=parse(JSON.parse(raw));if(r.c){S=r.c;S.langMode='bi';S.lang2='bn';S.cur='BDT';break}}
 }catch(e){}
 if(!S)S=def();
 const save=()=>{try{localStorage.setItem(KEYS.cur,JSON.stringify(S))}catch(e){if(storeOK){storeOK=false;toast('Storage is blocked in this browser: data will not be kept.')}}};
 function applyLang(){const h=document.documentElement;h.lang=prim();h.dir=prim()==='ur'?'rtl':'ltr';document.title=S.name?S.name+' · '+t('app'):t('app');if(S.theme)h.dataset.theme=S.theme;else delete h.dataset.theme}
 
-let view='home',M=today().slice(0,7),F={month:'',cat:'',src:'',type:'',q:''},RS=0,UNDO=null,TT,BK='';
+let view='home',M=today().slice(0,7),F={month:'',cat:'',src:'',type:'',q:''},RS=0,UNDO=null,TT,BK='',HB=S.hideBal,SO='',PV='',DM={demo:0};
 
 /* ===== single source of truth ===== */
 function calc(){
@@ -312,17 +343,19 @@ const days14=()=>S.lastBackup?(Date.now()-Date.parse(S.lastBackup))/864e5:999;
 
 /* ===== views ===== */
 function vHome(){
- const c=calc(),m0=today().slice(0,7),b=budget(m0),ms=monthExp(m0),n=allTx().length;
- return head(esc(S.name)||t('app'))+homeExtras()+
- (S.demo?`<div class="info">${t('_demoB')}</div>`:'')+
- (n>0&&days14()>14?`<div class="info">${t('_remind')} <button class="btn s" onclick="go('settings')">${t('settings')}</button></div>`:'')+
- c.sources.filter(s=>s.left<0).map(s=>`<div class="warn">${ic('alert')} ${esc(s.name)}: ${sg(s.left)}. ${t('negWarn')}</div>`).join('')+
- `<div class="card hero"><div class="mute">${t('bal')}</div><div class="big ${c.bal<0?'exp':''}">${sg(c.bal)}</div><div class="mute">${t('inc')} − ${t('exp')} − ${t('sav')}</div></div>
- <div class="grid"><div class="card t-inc"><div class="mute">${t('inc')}</div><b class="inc" style="font-size:19px">${tk(c.inc)}</b></div>
- <div class="card t-exp"><div class="mute">${t('exp')}</div><b class="exp" style="font-size:19px">${tk(c.exp)}</b></div>
- <div class="card t-sav"><div class="mute">${t('sav')}</div><b class="sav" style="font-size:19px">${tk(c.sav)}</b></div>
- <div class="card t-exp"><div class="mute">${t('todayExp')}</div><b class="exp" style="font-size:19px">${tk(c.todayExp)}</b></div></div>
- ${b.total>0?`<h2>${t('monthBud')}</h2><div class="card"><div style="display:flex;justify-content:space-between"><span>${tk(ms)} / ${tk(b.total)}</span><b class="${ms>b.total?'exp':''}">${ms>b.total?tk(ms-b.total)+' '+t('over'):tk(b.total-ms)+' '+t('left')}</b></div><div class="bar"><i class="${ms>b.total?'over':''}" style="width:${Math.min(100,ms/b.total*100)}%"></i></div></div>`:''}
+ const c=calc(),m0=today().slice(0,7),b=budget(m0),ms=monthExp(m0),n=allTx().length,mk=h=>HB?'<bdi dir="ltr">••••</bdi>':h;
+ const pct=b.total>0?ms/b.total*100:0,bc=pct>=100?'over':pct>=S.alertPct?'warnc':'';
+ const bars=(S.demo&&!DM.demo?`<div class="nb">${ic('flask')}<span>${t('_demoS')}</span><button onclick="clearDemo()">${t('clr')}</button><button onclick="DM.demo=1;render()" aria-label="close">${ic('x')}</button></div>`:'')
+ +(n>0&&days14()>14&&Date.now()>S.bkSnooze?`<div class="nb">${ic('archive')}<span>${t('_remindS')}</span><button onclick="doExport()" aria-label="${t('dlJson')}">${ic('dl')}</button><button onclick="snoozeBk()" aria-label="close">${ic('x')}</button></div>`:'')
+ +c.sources.filter(s=>s.left<0).map(s=>`<div class="nb warnb">${ic('alert')}<span>${esc(s.name)} ${sg(s.left)} · ${t1('negWarn')}</span></div>`).join('');
+ return head(esc(S.name)||t('app'))+bars+
+ `<div class="card hero"><div class="hrow"><span class="mute">${t('bal')}</span><button class="x" onclick="HB=!HB;render()" aria-label="show / hide">${ic(HB?'eyeOff':'eye')}</button></div><div class="big ${c.bal<0&&!HB?'exp':''}">${HB?'<bdi dir="ltr">••••••</bdi>':sg(c.bal)}</div>
+ ${b.total>0?`<div class="mbar"><i class="${bc}" style="width:${Math.min(100,pct)}%"></i></div><div class="mute mbl"><span>${t('monthBud')}</span><span>${mk(tk(ms))} / ${mk(tk(b.total))} · <bdi dir="ltr">${Math.round(pct)}%</bdi></span></div>`:`<div class="mute">${t('inc')} − ${t('exp')} − ${t('sav')}</div>`}</div>
+ <div class="grid"><div class="card t-inc"><div class="mute">${t('inc')}</div><b class="inc" style="font-size:19px">${mk(tk(c.inc))}</b></div>
+ <div class="card t-exp"><div class="mute">${t('exp')}</div><b class="exp" style="font-size:19px">${mk(tk(c.exp))}</b></div>
+ <div class="card t-sav"><div class="mute">${t('sav')}</div><b class="sav" style="font-size:19px">${mk(tk(c.sav))}</b></div>
+ <div class="card t-exp"><div class="mute">${t('todayExp')}</div><b class="exp" style="font-size:19px">${mk(tk(c.todayExp))}</b></div></div>
+ <div style="margin-top:10px">${homeExtras()}</div>
  <h2>${t('recent')}</h2><div class="card">${allTx().slice(0,5).map(x=>txRow(x,false)).join('')||`<div class="empty">${t('empty')}</div>`}</div>`;
 }
 function catRows(by,tot){const r=Object.entries(by).sort((a,b)=>b[1]-a[1]);if(!r.length)return'';return`<h2>${t('byCat')} · ${tk(tot)}</h2><div class="card">${r.map(([c,a])=>`<div style="margin:6px 0"><div style="display:flex;justify-content:space-between"><span>${esc(nm(S.cats,c))}</span><b>${tk(a)} <span class="mute"><bdi dir="ltr">${Math.round(a/tot*100)}%</bdi></span></b></div><div class="bar"><i class="over" style="width:${a/tot*100}%"></i></div></div>`).join('')}</div>`}
@@ -370,7 +403,7 @@ function closeSheet(){el('ov').classList.remove('show')}
 function cap(){if(el('f_amt')){ST.amt=el('f_amt').value;ST.date=el('f_date').value;ST.note=el('f_note').value;if(el('f_new'))ST.newSrc=el('f_new').value}}
 function pick(k,v){cap();ST[k]=v;drawSheet();if(k==='kind'||k==='dir')el('f_amt').focus()}
 const chips=(l,k)=>`<div class="chips">${l.map(x=>`<button class="chip ${ST[k]===x.id?'on':''}" onclick="pick('${k}','${x.id}')">${esc(x.name)}</button>`).join('')}</div>`;
-const SUG=['s_self','s_client','s_employer','s_gift','s_other'];
+const SUG=['s_allowance','s_self','s_gift','s_family','s_client'];
 const hasSrc=n=>S.sources.find(x=>x.name.toLowerCase()===n.trim().toLowerCase());
 function addSrcByName(n){n=(n||'').trim().slice(0,60);if(!n)return null;let x=hasSrc(n);if(!x){x={id:uid(),name:n};S.sources.push(x);save()}return x.id}
 const sugChips=fn=>SUG.filter(k=>!hasSrc(t(k))).map(k=>`<button class="chip sug" onclick="${fn}('${k}')">+ ${esc(t(k))}</button>`).join('');
@@ -380,7 +413,7 @@ function quickSet(k){addSrcByName(t(k));render()}
 function drawSheet(){
  const k=ST.kind,col=k==='expense'?'exp':k==='income'?'inc':'sav';
  el('sheet').innerHTML=`<div class="seg">${[['expense','exp'],['income','inc'],['savings','sav']].map(x=>`<button class="${k===x[0]?'on k-'+x[0]:''}" onclick="pick('kind','${x[0]}')">${t(x[1])}</button>`).join('')}</div>
- <div class="two"><div><label>${t('amount')} (${esc(S.cur)})</label><input id="f_amt" type="number" inputmode="decimal" min="0" placeholder="0" value="${esc(ST.amt)}"></div><div><label>${t('date')}</label><input id="f_date" type="date" value="${ST.date}"></div></div>
+ <div class="two"><div><label>${t('amount')} (${esc(sym())})</label><input id="f_amt" type="number" inputmode="decimal" min="0" placeholder="0" value="${esc(ST.amt)}"></div><div><label>${t('date')}</label><input id="f_date" type="date" value="${ST.date}"></div></div>
  ${k==='expense'?`<label>${t('cat')}</label>${chips(S.cats,'cat')}<label>${t('tags')}</label><div class="chips">${Object.keys(TAGS).map(g=>`<button class="chip ${ST.tag===g?'on':''}" onclick="pick('tag',ST.tag==='${g}'?'':'${g}')">${ic(TAGS[g].i)} ${t(TAGS[g].k)}</button>`).join('')}</div>`:''}
  ${k==='savings'?`<div class="seg" style="margin-top:12px"><button class="${ST.dir==='in'?'on k-savings':''}" onclick="pick('dir','in')">${t('moveSav')}</button><button class="${ST.dir==='out'?'on k-n':''}" onclick="pick('dir','out')">${t('withdraw')}</button></div>`:''}
  <label>${k==='income'?t('recvFrom'):k==='expense'?t('paidFrom'):t('src')}</label>${chips(S.sources,'src')}${k==='income'?incExtra():''}
@@ -399,13 +432,12 @@ function saveEntry(){
 }
 
 /* ===== onboarding & presets ===== */
-const PRE={student:{n:'p_student',s:['s_mom','s_dad','s_cash','s_bkash'],c:['c_breakfast','c_travel','c_study','c_rent','c_other'],cur:'৳'},friends:{n:'p_friends',s:['s_self','s_cash','s_upi','s_friend'],c:['c_food','c_travel','c_shop','c_bills','c_other'],cur:'₹'},free:{n:'p_free',s:['s_self','s_cash','s_bank','s_wallet'],c:['c_food','c_transport','c_rent','c_bills','c_work','c_other'],cur:'$'},blank:{n:'p_blank',s:['s_cash'],c:['c_other'],cur:''}};
-const CURS=['৳','₹','$','€','£'];
+const PRE={student:{n:'p_student',s:['s_allowance','s_cash','s_wallet','s_gift'],c:['c_breakfast','c_travel','c_study','c_rent','c_transfer','c_other'],cur:'BDT'},friends:{n:'p_friends',s:['s_self','s_cash','s_upi','s_friend'],c:['c_food','c_travel','c_shop','c_bills','c_other'],cur:'INR'},free:{n:'p_free',s:['s_self','s_cash','s_bank','s_wallet'],c:['c_food','c_transport','c_rent','c_bills','c_work','c_other'],cur:'USD'},blank:{n:'p_blank',s:['s_cash'],c:['c_other'],cur:''}};
 let OB={};
 function openOb(){OB={name:S.name,preset:'student',cur:S.cur,touched:false};drawOb();el('ov').classList.add('show')}
-function obCap(){if(el('ob_name'))OB.name=el('ob_name').value;if(el('ob_cur'))OB.cur=el('ob_cur').value}
+function obCap(){if(el('ob_name'))OB.name=el('ob_name').value;if(el('ob_cur')&&el('ob_cur').value.trim())OB.cur=el('ob_cur').value.trim()}
 function obPick(k,v){obCap();if(k==='mode'){S.langMode=v;applyLang();return drawOb()}OB[k]=v;if(k==='preset'&&!OB.touched)OB.cur=PRE[v].cur||OB.cur;if(k==='cur')OB.touched=true;drawOb()}
-const curUI=(fn,id,val)=>`<div class="chips">${CURS.map(c=>`<button class="chip ${val===c?'on':''}" onclick="${fn}('${c}')">${c}</button>`).join('')}</div><input id="${id}" maxlength="4" value="${esc(val)}" style="margin-top:6px" onchange="${fn}(this.value)">`;
+const curUI=(fn,id,val)=>`<div class="chips">${CODES.map(c=>`<button class="chip ${val===c?'on':''}" onclick="${fn}('${c}')">${c}</button>`).join('')}</div><input id="${id}" maxlength="4" placeholder="${t('custom')}" value="${CODES.includes(val)?'':esc(val)}" style="margin-top:6px" onchange="${fn}(this.value)">`;
 const langChips=(fn,cur)=>`<div class="chips">${['bn','en','hi','ur','bi'].map(l=>`<button class="chip ${cur===l?'on':''}" onclick="${fn}('${l}')">${l==='bi'?t('bi'):LN[l]}</button>`).join('')}</div>`;
 function drawOb(){
  el('sheet').innerHTML=`<h1>${t('app')}</h1><div class="mute">${t('_welcome')}</div>
@@ -418,41 +450,59 @@ function drawOb(){
 }
 const obMode=v=>obPick('mode',v),obCur=v=>obPick('cur',v);
 function obL2(l){obCap();S.lang2=l;applyLang();drawOb()}
+function addDemo(){
+ const mk=k=>({id:uid(),name:t(k)});
+ while(S.sources.length<2)S.sources.push(mk(S.sources.length?'s_wallet':'s_cash'));
+ for(const k of['c_food','c_travel','c_other'])if(S.cats.length<3)S.cats.push(mk(k));
+ const A=S.sources,C=S.cats,T=today(),a=[70,120,60,200,80,90,150,100,75,110];
+ S.income.push({id:uid(),date:dAdd(T,-20),amount:5000,src:A[0].id,note:'Sample'},{id:uid(),date:dAdd(T,-12),amount:3000,src:A[1].id,note:'Sample'},{id:uid(),date:dAdd(T,-5),amount:500,src:A[2%A.length].id,note:'Sample'});
+ a.forEach((x,i)=>S.expense.push({id:uid(),date:dAdd(T,-i*(i%3===2?2:1)),amount:x,src:A[i%2].id,cat:C[i%3].id,note:'Sample'}));
+ S.savings.push({id:uid(),date:dAdd(T,-10),amount:1000,src:A[0].id,note:'Sample',dir:'in'});
+ if(!S.daily[C[0].id])S.daily[C[0].id]=100;S.demo=true;
+}
+function loadDemo(){const old=JSON.stringify(S);addDemo();save();render();toast(t('saved'),()=>{S=JSON.parse(old);save();render()})}
+function clearDemo(){const old=JSON.stringify(S);['income','expense','savings'].forEach(k=>S[k]=S[k].filter(x=>x.note!=='Sample'));S.demo=false;save();render();toast(t('deleted'),()=>{S=JSON.parse(old);save();render()})}
+function snoozeBk(){S.bkSnooze=Date.now()+7*864e5;save();render()}
 function obStart(demo){
  obCap();const p=PRE[OB.preset],mk=ks=>ks.map(k=>({id:uid(),name:t(k)}));
- S.name=(OB.name||'').trim().slice(0,40);S.cur=(OB.cur||'').trim().slice(0,4)||'৳';
+ S.name=(OB.name||'').trim().slice(0,40);S.cur=normCur(OB.cur);
  S.sources=mk(p.s);S.cats=mk(p.c);S.budgets={};S.daily={};S.income=[];S.expense=[];S.savings=[];S.demo=false;
- if(demo){
-  if(S.sources.length<2){S.sources=mk(PRE.student.s);S.cats=mk(PRE.student.c)}
-  const A=S.sources,C=S.cats,T=today(),a=[70,120,60,200,80,90,150,100,75,110];
-  S.income.push({id:uid(),date:dAdd(T,-20),amount:5000,src:A[0].id,note:'Sample'},{id:uid(),date:dAdd(T,-12),amount:3000,src:A[1].id,note:'Sample'},{id:uid(),date:dAdd(T,-5),amount:500,src:A[2%A.length].id,note:'Sample'});
-  a.forEach((x,i)=>S.expense.push({id:uid(),date:dAdd(T,-i*(i%3===2?2:1)),amount:x,src:A[i%2].id,cat:C[i%3].id,note:'Sample'}));
-  S.savings.push({id:uid(),date:dAdd(T,-10),amount:1000,src:A[0].id,note:'Sample',dir:'in'});
-  S.daily[C[0].id]=100;S.demo=true;
- }
+ if(demo)addDemo();
  S.lastSrc=S.sources[0].id;S.lastCat=S.cats[0].id;S.onboarded=true;save();closeSheet();applyLang();render();
 }
 
 /* ===== settings, backup, templates ===== */
-function setCur(v){S.cur=(v||'').trim().slice(0,4);save();render()}
+function setCur(v){S.cur=normCur(v);save();render()}
 function setLang(v){S.langMode=v;applyLang();save();render()}
+const FEEDBACK_URL='https://tally.so/r/vXBZVv'; /* feedback form link */
+function copyFb(){try{navigator.clipboard.writeText(FEEDBACK_URL).then(()=>toast(t('copied')),()=>toast(FEEDBACK_URL))}catch(e){toast(FEEDBACK_URL)}}
+function openFeedback(){if(!FEEDBACK_URL)return toast(t('fbSoon'));try{window.open(FEEDBACK_URL,'_blank','noopener,noreferrer')}catch(e){}}
+function tgl(k){const y=window.scrollY;SO=SO===k?'':k;render();window.scrollTo(0,y)}
 function vSettings(){
  const lst=k=>S[k].map((x,i)=>`<div class="row"><button class="x" ${i?'':'disabled'} onclick="mv('${k}',${i},-1)">${ic('up')}</button><button class="x" ${i<S[k].length-1?'':'disabled'} onclick="mv('${k}',${i},1)">${ic('down')}</button><input value="${esc(x.name)}" maxlength="60" onchange="rename('${k}','${x.id}',this.value)"><button class="x" onclick="rmItem('${k}','${x.id}')" aria-label="${t('del')}">${ic('x')}</button></div>`).join('')+`<div class="row"><input id="new_${k}" maxlength="60" placeholder="${t('newName')}"><button class="btn s" onclick="addItem('${k}')">${t('add')}</button></div>`;
- const G=(i,ti,b)=>`<div class="grp"><div class="gh"><span class="gi">${ic(i)}</span><b>${t(ti)}</b></div>${b}</div>`;
- return head(t('settings'))+`<div class="btns" style="margin:0 0 12px"><button class="btn s" onclick="go('home')">${ic('back','flip')} ${t('back')}</button><button class="btn s" onclick="M=today().slice(0,7);go('report')">${ic('receipt')} ${t('statement')}</button><button class="btn s" onclick="openAssist()">${ic('spark')} ${t('assistant')}</button></div>`
- +G('user','profile',`<input maxlength="40" placeholder="${t('name')}" value="${esc(S.name)}" onchange="S.name=this.value.trim();save();applyLang();render()">`)
- +G('globe','langrtl',langChips('setLang',S.langMode)+(S.langMode==='bi'?`<div class="chips" style="margin-top:8px">${['bn','hi','ur'].map(l=>`<button class="chip ${S.lang2===l?'on':''}" onclick="S.lang2='${l}';save();applyLang();render()">${LN[l]}</button>`).join('')}</div>`:'')+`<div class="mute" style="margin-top:8px">${t('_rtlNote')}</div>`)
- +G('coin','cur',curUI('setCur','set_cur',S.cur))
- +G('moon','theme',`<div class="seg">${[['','auto'],['light','light'],['dark','dark']].map(x=>`<button class="${S.theme===x[0]?'on k-n':''}" onclick="S.theme='${x[0]}';save();applyLang();render()">${t(x[1])}</button>`).join('')}</div>`)
- +G('receipt','rcpt',`<div class="seg"><button class="${S.onePage?'on k-n':''}" onclick="S.onePage=true;save();render()">${t('one')}</button><button class="${!S.onePage?'on k-n':''}" onclick="S.onePage=false;save();render()">${t('full')}</button></div>`)
- +G('wallet','sources',lst('sources')+`<div class="chips" style="margin-top:8px">${sugChips('quickSet')}</div>`)
- +G('tag','cats',lst('cats'))
- +G('archive','backup',`<div class="info">${ic('lock')} ${t('_priv')}</div><div class="mute">${t('lastB')}: ${S.lastBackup?new Date(S.lastBackup).toLocaleString(lc()):t('never')}</div>
- <textarea id="bk" rows="4" style="margin-top:8px;font-size:12px;direction:ltr" placeholder="JSON">${esc(BK)}</textarea>
- <div class="btns"><button class="btn s" onclick="doExport()">${ic('dl')} ${t('dlJson')}</button><button class="btn s" onclick="copyBk()">${t('copy')}</button><label class="btn s" style="margin:0;color:var(--ink)">${t('file')}<input type="file" accept=".json,application/json" style="display:none" onchange="readFile(this)"></label><button class="btn s" onclick="doValidate()">${t('valid')}</button><button class="btn s" onclick="doImport()">${t('imp')}</button></div>
- <div class="mute" style="margin-top:10px">${t('_tpl')}</div><div class="btns"><button class="btn s" onclick="doTpl()">${ic('dl')} ${t('dlTpl')}</button></div><div id="bkmsg" class="mute" style="margin-top:8px"></div>`)
- +G('alert','reset',RS?`<div class="warn">${t('_reset')}<div class="btns"><button class="btn s d" onclick="doReset()">${t('resetYes')}</button><button class="btn s" onclick="RS=0;render()">${t('cancel')}</button></div></div>`:`<div class="btns"><button class="btn s" onclick="RS=1;render()">${t('reset')}</button><button class="btn s" onclick="openOb()">${ic('flask')} ${t('demo')}</button></div>`)
- +creatorCard();
+ const RW=(icn,title,sub,right,fn,cls)=>`<div class="srow ${cls||''}"${fn?` onclick="${fn}" role="button" tabindex="0"`:''}><span class="si">${ic(icn)}</span><span class="st"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span><span class="sr">${right||''}</span></div>`;
+ const RP=(k,icn,title,sub,pill,panel)=>RW(icn,title,sub,(pill?`<span class="vp">${pill}</span>`:'')+ic('chevR','flip'),`tgl('${k}')`)+(SO===k?`<div class="sd">${panel}</div>`:'');
+ const C=(ti,b)=>`<h2>${t(ti)}</h2><div class="sc">${b}</div>`;
+ const TG=(on,fn)=>`<button class="tg ${on?'on':''}" role="switch" aria-checked="${!!on}" onclick="event.stopPropagation();${fn}"><i></i></button>`;
+ const sg2=(on,fn,lbl)=>`<button class="${on?'on k-n':''}" onclick="${fn}">${lbl}</button>`;
+ const langPill=S.langMode==='bi'?'EN + '+LN[S.lang2]:LN[S.langMode];
+ const bkDate=S.lastBackup?new Date(S.lastBackup).toLocaleDateString(lc()):t1('never');
+ const langPanel=langChips('setLang',S.langMode)+(S.langMode==='bi'?`<div class="chips" style="margin-top:8px">${['bn','hi','ur'].map(l=>`<button class="chip ${S.lang2===l?'on':''}" onclick="S.lang2='${l}';save();render()">${LN[l]}</button>`).join('')}</div>`:'')+`<div class="mute" style="margin-top:8px">${t('_rtlNote')}</div>`;
+ const fmtPanel=`<label>${t('digits')}</label><div class="seg">${sg2(!S.numNative,"S.numNative=false;save();render()",t('digW'))}${sg2(S.numNative,"S.numNative=true;save();render()",t('digN'))}</div><label>${t('date')}</label><div class="seg">${sg2(S.dateFmt==='short',"S.dateFmt='short';save();render()",t('dShort'))}${sg2(S.dateFmt==='iso',"S.dateFmt='iso';save();render()",'YYYY-MM-DD')}</div>`;
+ const manage=`<label style="margin-top:0">${t('sources')}</label>${lst('sources')}<div class="chips" style="margin-top:8px">${sugChips('quickSet')}</div><label>${t('cats')}</label>${lst('cats')}`;
+ const restore=`<div class="btns" style="margin:0 0 8px"><button class="btn s" onclick="doExport()">${ic('dl')} ${t('dlJson')}</button></div><textarea id="bk" rows="4" style="font-size:12px;direction:ltr" placeholder="JSON">${esc(BK)}</textarea>
+ <div class="btns"><button class="btn s" onclick="copyBk()">${ic('copy')} ${t('copy')}</button><label class="btn s" style="margin:0;color:var(--ink)">${t('file')}<input type="file" accept=".json,application/json" style="display:none" onchange="readFile(this)"></label><button class="btn s" onclick="doValidate()">${t('valid')}</button><button class="btn s" onclick="doImport()">${t('imp')}</button></div>
+ <div class="mute" style="margin-top:10px">${t('_tpl')}</div><div class="btns"><button class="btn s" onclick="doTpl()">${ic('dl')} ${t('dlTpl')}</button></div><div id="bkmsg" class="mute" style="margin-top:8px"></div>`;
+ const BKROW=RW('archive',t('backup'),t('lastB'),`<span class="vp ${S.lastBackup?'ok':'wn'}">${bkDate}</span>${ic('chevR','flip')}`,"tgl('bk')")+(SO==='bk'?`<div class="sd">${restore}</div>`:'');
+ const FBH=(typeof location!=='undefined'&&location.protocol==='file:'&&FEEDBACK_URL)?`<div class="sd" style="padding-top:8px"><div class="mute">${t('_fbLocal')}</div><div class="mute" dir="ltr" style="word-break:break-all;margin-top:4px">${FEEDBACK_URL}</div><div class="btns"><button class="btn s" onclick="copyFb()">${ic('copy')} ${t('copy')}</button><a class="btn s" href="${FEEDBACK_URL}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:var(--ink)">${ic('ext')} ${t('open')}</a></div></div>`:'';
+ const FB=FEEDBACK_URL?`<a class="srow" href="${FEEDBACK_URL}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none"><span class="si">${ic('mail')}</span><span class="st"><b>${t('feedback')}</b><small>${t('fbSub')}</small></span><span class="sr">${ic('ext')}</span></a>`:RW('mail',t('feedback'),t('fbSub'),ic('ext'),'openFeedback()');
+ const danger=RS?`<div class="sd" style="background:var(--expbg)"><div class="exp" style="font-weight:600">${t('_reset')}</div><div class="btns"><button class="btn s d" onclick="doReset()">${t('resetYes')}</button><button class="btn s" onclick="RS=0;render()">${t('cancel')}</button></div></div>`:RW('alert',t('reset'),t('_resetS'),ic('chevR','flip'),'RS=1;render()','dz');
+ return head(t('settings'))+`<div class="btns" style="margin:0 0 4px"><button class="btn s" onclick="go('home')">${ic('back','flip')} ${t('back')}</button><button class="btn s" onclick="M=today().slice(0,7);go('report')">${ic('receipt')} ${t('statement')}</button></div>`
+ +C('grpProfile',RP('name','user',t('name'),'',esc(S.name)||'—',`<input maxlength="40" placeholder="${t('name')}" value="${esc(S.name)}" onchange="S.name=this.value.trim();save();applyLang();render()">`)+RP('lang','globe',t('langrtl'),'',langPill,langPanel))
+ +C('grpCur',RP('cur','coin',t('cur'),'',esc(S.cur),curUI('setCur','set_cur',S.cur))+RP('fmt','hash',t('numdate'),'',S.dateFmt==='iso'?'YYYY-MM-DD':t1('dShort'),fmtPanel)+RP('rc','receipt',t('rcpt'),'',S.onePage?t1('one'):t1('full'),`<div class="seg">${sg2(S.onePage,"S.onePage=true;save();render()",t('one'))}${sg2(!S.onePage,"S.onePage=false;save();render()",t('full'))}</div>`)+RP('al','bell',t('alertT'),t('alertSub'),S.alertPct+'%',`<div class="chips">${[50,70,80,90,100].map(v=>`<button class="chip ${S.alertPct===v?'on':''}" onclick="S.alertPct=${v};save();render()">${v}%</button>`).join('')}</div>`))
+ +C('grpApp',RP('th','moon',t('theme'),'',t1(S.theme||'auto'),`<div class="seg">${[['','auto'],['light','light'],['dark','dark']].map(x=>sg2(S.theme===x[0],`S.theme='${x[0]}';save();applyLang();render()`,t(x[1]))).join('')}</div>`)+RW('eyeOff',t('hideBal'),t('hideSub'),TG(S.hideBal,"S.hideBal=!S.hideBal;HB=S.hideBal;save();render()"),'')+RP('mg','wallet',t('manage'),'',S.sources.length+' · '+S.cats.length,manage)+RP('pv','lock',t('privacy'),'','',`<div class="mute">${t('_priv')}</div>`))
+ +C('grpStore',BKROW+RW('flask',S.demo?t('demoClear'):t('demoLoad'),t('demoSub'),ic('chevR','flip'),S.demo?'clearDemo()':'loadDemo()')+FB+FBH+RP('ab','info',t('about'),esc(CREATOR.name),'',creatorBody()))
+ +`<h2 class="dg">${t('danger')}</h2><div class="sc">${danger}</div>`;
 }
 function rename(k,id,v){v=v.trim();if(v){S[k].find(x=>x.id===id).name=v.slice(0,60);save()}render()}
 function addItem(k){const v=el('new_'+k).value.trim();if(!v)return;S[k].push({id:uid(),name:v.slice(0,60)});save();render()}
@@ -467,12 +517,12 @@ function rmItem(k,id){
 function openSheet0(h){el('sheet').innerHTML=h;el('ov').classList.add('show')}
 function doReassign(k,id){const to=el('rs_to').value,f=k==='sources'?'src':'cat';refs(k,id).forEach(x=>x[f]=to);dropItem(k,id);closeSheet();toast(t('saved'))}
 function doReset(){const old=S;try{localStorage.removeItem(KEYS.cur)}catch(e){}S=def();RS=0;view='home';applyLang();render();openOb();toast(t('reset'),()=>{S=old;save();closeSheet();applyLang();render()})}
-function say(m,ok){const e=el('bkmsg');if(e){e.textContent=m;e.className='mute '+(ok?'inc':'exp')}}
+function say(m,ok){const e=el('bkmsg');if(e){e.textContent=m;e.className='mute '+(ok?'inc':'exp')}else toast(m)}
 function dlBlob(name,blob){try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);return true}catch(e){return false}}
 const dlText=(n,s,m)=>dlBlob(n,new Blob([s],{type:m||'application/json'}));
-async function doExport(){BK=JSON.stringify(S,null,1);const ok=await dlText('money-tracker-backup-'+today()+'.json',BK);S.lastBackup=new Date().toISOString();save();render();say(ok?'✓ .json':'Download blocked: copy the text above and save it in a file.',ok);return ok}
+async function doExport(){const txt=JSON.stringify(S,null,1);const ok=await dlText('money-tracker-backup-'+today()+'.json',txt);if(!ok)BK=txt;S.lastBackup=new Date().toISOString();save();render();say(ok?t('saved')+' .json':t('_dlBlocked'),ok);return ok}
 function copyBk(){const a=el('bk');if(!a.value)a.value=JSON.stringify(S,null,1);a.select();try{navigator.clipboard.writeText(a.value)}catch(e){try{document.execCommand('copy')}catch(e2){}}S.lastBackup=new Date().toISOString();save();say(t('copied'),true)}
-function readFile(inp){const f=inp.files[0];if(!f)return;if(f.size>5e6)return say('File too large',false);const r=new FileReader();r.onload=()=>{BK=String(r.result);render();say(t('file')+' ✓',true)};r.readAsText(f)}
+function readFile(inp){const f=inp.files[0];if(!f)return;if(f.size>5e6)return say('File too large',false);const r=new FileReader();r.onload=()=>{BK=String(r.result);render();say(t('file'),true)};r.readAsText(f)}
 function parseBk(){let o;try{o=JSON.parse(el('bk').value)}catch(e){return{e:['Not valid JSON']}}if(o&&o.type==='money-tracker-template')return tplCheck(o);return parse(o)}
 function doValidate(){const r=parseBk();say(r.e?r.e.join(' · '):t('ok'),!r.e)}
 const okN=s=>typeof s==='string'&&s.trim()&&s.length<=60;
@@ -480,9 +530,9 @@ function tplCheck(o){const e=[];if(!Array.isArray(o.sources)||!Array.isArray(o.c
  for(const m of['catLimits','daily'])if(o[m]!=null&&(typeof o[m]!=='object'||Object.entries(o[m]).some(([k,v])=>!o.cats.includes(k)||!(v>0)||!isFinite(v))))e.push(m+' invalid');
  if(o.monthlyTotal!=null&&!(o.monthlyTotal>=0&&isFinite(o.monthlyTotal)))e.push('monthlyTotal invalid');return e.length?{e}:{tpl:o}}
 function doTpl(){const m0=today().slice(0,7),b=budget(m0),byName={},dn={};S.cats.forEach(c=>{if(b.cats[c.id])byName[c.name]=b.cats[c.id];if(S.daily[c.id])dn[c.name]=S.daily[c.id]});
- const o={type:'money-tracker-template',v:1,cur:S.cur,sources:S.sources.map(x=>x.name),cats:S.cats.map(x=>x.name),monthlyTotal:b.total||0,catLimits:byName,daily:dn};BK=JSON.stringify(o,null,1);dlText('money-tracker-template.json',BK);render();say('✓ template',true)}
+ const o={type:'money-tracker-template',v:1,cur:S.cur,sources:S.sources.map(x=>x.name),cats:S.cats.map(x=>x.name),monthlyTotal:b.total||0,catLimits:byName,daily:dn};BK=JSON.stringify(o,null,1);dlText('money-tracker-template.json',BK);render();say(t('saved')+' template.json',true)}
 function doImport(){
- const r=parseBk();if(r.e)return say('✗ '+r.e.join(' · '),false);
+ const r=parseBk();if(r.e)return say(r.e.join(' · '),false);
  const old=JSON.parse(JSON.stringify(S));
  if(r.tpl){const o=r.tpl,m0=today().slice(0,7),idOf=(k,n)=>{let x=S[k].find(y=>y.name.toLowerCase()===n.toLowerCase());if(!x){x={id:uid(),name:n};S[k].push(x)}return x.id};
   o.sources.forEach(n=>idOf('sources',n));const map={};o.cats.forEach(n=>map[n]=idOf('cats',n));
@@ -543,7 +593,7 @@ function vReport(){
  <div class="ft">${esc(t('_credit'))}</div></div>`;
 }
 function reportText(){
- const r=repData(),L=[(S.name||t('app'))+' – '+t('statement')+' – '+mLabel(M),'',t('inc')+': '+tkp(r.inc),t('exp')+': '+tkp(r.exp),t('sav')+': '+sgp(r.sv),t('bal')+': '+sgp(r.c.bal),'',t('sources')+':',...r.c.sources.map(s=>'- '+s.name+': '+sgp(s.left)+(s.left<0?'  ⚠ '+t('negWarn'):'')),'',t('byCat')+':',...Object.entries(r.by).map(([c,a])=>'- '+nm(S.cats,c)+': '+tkp(a)),'',t('items')+':',...r.tx.map(x=>x.date+'  '+(x.kind==='expense'?'−':x.kind==='income'?'+':x.dir==='out'?'↩':'→')+tkp(x.amount)+'  '+nm(S.sources,x.src)+(x.cat?' / '+nm(S.cats,x.cat):'')+(x.note?'  '+x.note:''))];
+ const r=repData(),L=[(S.name||t('app'))+' – '+t('statement')+' – '+mLabel(M),'',t('inc')+': '+tkp(r.inc),t('exp')+': '+tkp(r.exp),t('sav')+': '+sgp(r.sv),t('bal')+': '+sgp(r.c.bal),'',t('sources')+':',...r.c.sources.map(s=>'- '+s.name+': '+sgp(s.left)+(s.left<0?'  ('+t1('negWarn')+')':'')),'',t('byCat')+':',...Object.entries(r.by).map(([c,a])=>'- '+nm(S.cats,c)+': '+tkp(a)),'',t('items')+':',...r.tx.map(x=>x.date+'  '+(x.kind==='expense'?t1('exp'):x.kind==='income'?t1('inc'):x.dir==='out'?t1('withdrawn'):t1('moved'))+' '+tkp(x.amount)+'  '+nm(S.sources,x.src)+(x.cat?' / '+nm(S.cats,x.cat):'')+(x.note?'  '+x.note:''))];
  return L.join('\n');
 }
 function copyReport(){try{navigator.clipboard.writeText(reportText()).then(()=>toast(t('copied')),()=>toast('Copy blocked'))}catch(e){toast('Copy blocked')}}
@@ -569,7 +619,7 @@ const IC={
  yt:'<svg viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M10 9l5.5 3-5.5 3z" fill="#fff"/></svg>',
  li:'<svg viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="5" fill="#0A66C2"/><text x="12" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Arial,sans-serif">in</text></svg>'};
 const SOC=[['WhatsApp','https://wa.me/8801343145082','+8801343145082',IC.wa],['Facebook','https://www.facebook.com/61585671624439','',IC.fb],['YouTube','https://youtube.com/@hmmonirulislam-h2e?si=0jH2YhYdVi8bMaLj','',IC.yt],['LinkedIn','https://www.linkedin.com/in/mohammad-monirul-islam25','',IC.li]];
-const creatorCard=()=>`<h2>${t('about')}</h2><div class="grp"><div class="gh"><span class="av"><span>${CREATOR.initials}</span><img src="${CREATOR.photo}" alt="" onerror="this.style.display='none'"></span><div><b dir="ltr">${CREATOR.name}</b><div class="mute">${t('student')}</div></div></div>${SOC.map(([n,u,sub,icn])=>`<a class="soc" href="${u}" target="_blank" rel="noopener noreferrer">${icn}<span class="grow"><b>${n}</b>${sub?`<div class="mute"><bdi dir="ltr">${sub}</bdi></div>`:''}</span><span class="mute">${ic('ext')}</span></a>`).join('')}</div>`;
+const creatorBody=()=>`<div class="gh"><span class="av"><span>${CREATOR.initials}</span><img src="${CREATOR.photo}" alt="" onerror="this.style.display='none'"></span><div><b dir="ltr">${CREATOR.name}</b><div class="mute">${t('student')}</div></div></div>${SOC.map(([n,u,sub,icn])=>`<a class="soc" href="${u}" target="_blank" rel="noopener noreferrer">${icn}<span class="grow"><b>${n}</b>${sub?`<div class="mute"><bdi dir="ltr">${sub}</bdi></div>`:''}</span><span class="mute">${ic('ext')}</span></a>`).join('')}`;
 
 /* ===== joyful extras: streak + monthly insight ===== */
 function streak(){const ds=new Set(allTx().map(x=>x.date));let d=today();if(!ds.has(d))d=dAdd(d,-1);let n=0;while(ds.has(d)){n++;d=dAdd(d,-1)}return n}
@@ -579,8 +629,8 @@ const matchQ=x=>{if(!F.q)return true;const q=F.q.toLowerCase(),tg=x.tag?(D[TAGS[
 
 /* ===== Smart Assistant (rule-based, runs fully in the browser) ===== */
 const ND=v=>v.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/[०-९]/g,c=>'०१२३४५६७८९'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
-const SYN={c_breakfast:['nasta','nashta','নাশতা','ব্রেকফাস্ট','tea','চা','snacks','টিফিন'],c_travel:['rickshaw','রিকশা','bus','বাস','cng','taxi','ট্যাক্সি','uber','fare','ticket','টিকেট'],c_food:['lunch','dinner','meal','biryani','দুপুরের খাবার','রাতের খাবার'],c_study:['book','books','বই','খাতা','কলম','pen','exam','fee','tuition','টিউশন'],c_rent:['house rent','বাসা ভাড়া'],c_shop:['clothes','জামা','কাপড়'],c_bills:['bill','electricity','বিদ্যুৎ','wifi','internet','recharge','রিচার্জ'],c_transport:['fuel','petrol','পেট্রোল'],
- s_mom:['mom','mother','mum','maa','ammu','amma','মা','মায়ের','আম্মু','আম্মা','আম্মুর'],s_dad:['dad','father','baba','abbu','আব্বু','বাবা','বাবার','আব্বার'],s_cash:['cash','নগদ'],s_bkash:['bkash','বিকাশ'],s_upi:['upi','gpay','phonepe','paytm'],s_friend:['friend','বন্ধু'],s_bank:['bank','ব্যাংক'],s_wallet:['wallet'],s_self:['salary','own','myself','self','নিজের','বেতন','freelance'],s_client:['client','ক্লায়েন্ট'],s_employer:['employer','boss','নিয়োগকর্তা'],s_gift:['gift','উপহার','eidi','সেলামি']};
+const SYN={c_breakfast:['nasta','nashta','নাশতা','ব্রেকফাস্ট','tea','চা','snacks','টিফিন'],c_travel:['rickshaw','রিকশা','bus','বাস','cng','taxi','ট্যাক্সি','uber','fare','ticket','টিকেট'],c_food:['lunch','dinner','meal','biryani','দুপুরের খাবার','রাতের খাবার'],c_study:['book','books','বই','খাতা','কলম','pen','exam','fee','tuition','টিউশন'],c_rent:['house rent','বাসা ভাড়া'],c_shop:['clothes','জামা','কাপড়'],c_bills:['bill','electricity','বিদ্যুৎ','wifi','internet','recharge','রিচার্জ'],c_transport:['fuel','petrol','পেট্রোল'],c_transfer:['transfer','sent','পাঠিয়েছি','ট্রান্সফার'],
+ s_allowance:['allowance','pocket money','pocket','হাতখরচ','ভাতা','জেব খরচ'],s_family:['family','transfer','home','পরিবার','ট্রান্সফার'],s_cash:['cash','নগদ'],s_upi:['upi','gpay','phonepe','paytm'],s_friend:['friend','বন্ধু'],s_bank:['bank','ব্যাংক'],s_wallet:['wallet'],s_self:['salary','own','myself','self','নিজের','বেতন','freelance'],s_client:['client','ক্লায়েন্ট'],s_employer:['employer','boss','নিয়োগকর্তা'],s_gift:['gift','উপহার','eidi','সেলামি']};
 const tok=l=>l.split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
 function aliases(name){const parts=name.toLowerCase().split(/\s*[·\/]\s*/).map(v=>v.trim()).filter(Boolean),out=new Set(parts);
  Object.keys(D).filter(k=>/^[cs]_/.test(k)).forEach(k=>{const v=D[k].map(x=>x.toLowerCase());if(parts.some(p=>v.includes(p))){v.forEach(x=>out.add(x));(SYN[k]||[]).forEach(x=>out.add(x.toLowerCase()))}});return[...out]}
@@ -597,7 +647,6 @@ function runCmd(raw){
  if(has(/^(help|\?|সাহায্য|मदद|مدد)$/))return ta('_a_help');
  m=q.match(/^(note|নোট|नोट|نوٹ)\s*[:：-]?\s*(.+)$/i);
  if(m){const x=allTx()[0];if(!x)return ta('a_none');const o=S[x.kind].find(y=>y.id===x.id),old=o.note;o.note=m[2].trim().slice(0,200);save();render();toast(t('saved'),()=>{o.note=old;save();render()});return done(o.note)}
- if(has(/((add|change|make|create|redesign|modify|implement)\s.*(feature|button|page|screen|colou?r|design|code)|source code|কোড|ডিজাইন\s*(বদল|পরিবর্তন)|ফিচার\s*(যোগ|যুক্ত)|রং\s*বদল)/))return ta('_a_unkCode');
  /* built-in Q&A */
  if(has(/(who\s+(made|created|built|developed|designed)|made\s+by|created\s+by|creator|কে\s*(বানিয়েছে|বানিয়েছেন|বানাল|বানালো|তৈরি)|তৈরি\s*করেছ|নির্মাতা|কার\s*তৈরি|किसने\s*बनाया|निर्माता|کس\s*نے\s*بنایا)/))return{m:ta('_qa_creator'),links:true};
  if(has(/(benefit|advantage|why\s+(use|should)|সুবিধা|উপকার|কেন\s*ব্যবহার|फायदे|फ़ायदे|लाभ|فائدے|فوائد)/))return ta('_qa_benefits');
@@ -605,7 +654,7 @@ function runCmd(raw){
  if(has(/(privacy|\bsafe\b|secure|data\s+stored|নিরাপদ|গোপনীয়|সুরক্ষিত|सुरक्षित|निजी|محفوظ|پرائیویسی)/))return ta('_priv');
  if(has(/^(hi|hello|hey|salam|হাই|হ্যালো|সালাম|আসসালামু\S*|নমস্কার|नमस्ते|हेलो|سلام)(\s|$|[!.,।])/))return ta('_a_hello');
  if(has(/(thanks|thank you|ধন্যবাদ|শুক্রিয়া|शुक्रिया|धन्यवाद|شکریہ)/))return ta('_a_thx');
- /* natural-language entry: "spent 100 on tea", "আজ ১০০ টাকা খরচ করেছি", "received 500 from mother" */
+ /* natural-language entry: "spent 100 on tea", "আজ ১০০ টাকা খরচ করেছি", "received 500 from allowance" */
  if(!/^(show|filter|find|search|list|budget|daily|দেখাও|দেখান|খুঁজুন|खोजें|दिखाओ|دکھائیں|تلاش)/i.test(l)&&!has(/(budget|বাজেট|बजट|بجٹ)/)){
   const ex=V_EXP.test(l),inn=V_INC.test(l);
   const kind=ex&&!inn?'expense':inn&&!ex?'income':ex&&inn?(/(received|got\b|earned|পেয়েছি|পেলাম|मिले|मिला|ملے|ملا)/.test(l)?'income':'expense'):null;
@@ -626,7 +675,7 @@ function runCmd(raw){
  const hit=Object.keys(LW).find(k=>LW[k].test(l));
  if(hit&&(/(language|lang|ভাষা|भाषा|زبان)/.test(l)||l.split(/\s+/).length<=2)){setLang(hit);return done(hit==='bi'?ta('bi'):LN[hit])}
  if(has(/(theme|\bmode\b|থিম|মোড|थीम|मोड|تھیم)/)||l.split(/\s+/).length<=2){const v=has(/(dark|ডার্ক|অন্ধকার|डार्क|تاریک)/)?'dark':has(/(light|লাইট|হালকা|लाइट|روشن)/)?'light':has(/(auto|অটো|ऑटो|خودکار)/)?'':null;if(v!==null){S.theme=v;save();render();return done(ta(v||'auto'))}}
- if(has(/(currency|symbol|কারেন্সি|মুদ্রা|সিম্বল|मुद्रा|सिम्बल|کرنسی)/)){let c=(q.match(/[৳₹$€£]/)||[])[0];if(!c){const W=[[/(taka|bdt|টাকা)/,'৳'],[/(rupee|inr|রুপি|रुपये|रुपया|روپے)/,'₹'],[/(dollar|usd|ডলার|डॉलर|ڈالر)/,'$'],[/(euro|eur|ইউরো|यूरो)/,'€'],[/(pound|gbp|পাউন্ড|पाउंड)/,'£']],w=W.find(a=>a[0].test(l));c=w&&w[1]}if(c){setCur(c);return done(c)}}
+ if(has(/(currency|symbol|কারেন্সি|মুদ্রা|সিম্বল|मुद्रा|सिम्बल|کرنسی)/)){let c=(q.match(/[৳₹$€£]/)||[])[0]||(l.match(/\b(bdt|inr|usd|eur|gbp)\b/)||[])[1];if(!c){const W=[[/(taka|bdt|টাকা)/,'৳'],[/(rupee|inr|রুপি|रुपये|रुपया|روپے)/,'₹'],[/(dollar|usd|ডলার|डॉलर|ڈالر)/,'$'],[/(euro|eur|ইউরো|यूरो)/,'€'],[/(pound|gbp|পাউন্ড|पाउंड)/,'£']],w=W.find(a=>a[0].test(l));c=w&&w[1]}if(c){setCur(c);return done(S.cur)}}
  if(has(/(show all|all entries|সব এন্ট্রি|सभी एंट्री|تمام اندراجات)/)){RALL=true;go('report');return done(ta('showAll'))}
  if(has(/(receipt|statement|রসিদ|রশিদ|रसीद|رسید)/)){M=today().slice(0,7);if(has(/(full|পূর্ণ|সম্পূর্ণ|पूरा|مکمل)/)){S.onePage=false;save();go('report');return done(ta('full'))}if(has(/(\b1\b|one|single|compact|এক|एक|ایک)/)){S.onePage=true;save();go('report');return done(ta('one'))}go('report');return done(ta('statement'))}
  if(has(/(template|টেমপ্লেট|टेम्पलेट|ٹیمپلیٹ)/)&&has(/(export|download|backup|ডাউনলোড|এক্সপোর্ট|ব্যাকআপ|डाउनलोड)/)){doTpl();return done('template.json')}
@@ -644,30 +693,24 @@ function runCmd(raw){
  const NAV={home:/(home|হোম|होम|ہوم)/,log:/(\blog\b|লগ|लॉग|لاگ)/,budget:/(budget|বাজেট|बजट|بجٹ)/,wallets:/(wallets?|ওয়ালেট|वॉलेट|والٹ)/,settings:/(settings?|সেটিংস|सेटिंग्स|ترتیبات)/};
  const nv=Object.keys(NAV).find(k=>NAV[k].test(l));
  if(nv&&(/^(open|go|খুলুন|যাও|खोलें)/.test(l)||l.split(/\s+/).length===1)){go(nv);return done(ta(nv))}
- LASTU=raw;return has(/(code|source|html|css|javascript|কোড|সোর্স|कोड)/)?ta('_a_unkCode'):ta('_a_unk');
+ LASTU=raw;return ta('_a_unk');
 }
 function openAssist(){if(!CH.length)CH.push({r:'b',m:t('_a_hello')});drawAssist();setTimeout(()=>el('as_in')&&el('as_in').focus(),60)}
 function drawAssist(){
  const keep=el('as_in')?el('as_in').value:'';
- openSheet0(`<div class="gh"><span class="gi">${ic('spark')}</span><b>${t('assistant')}</b></div><div class="chat" id="chat">${CH.map((x,i)=>`<div class="msg ${x.r}">${esc(x.m)}${x.links?`<div class="lk">${SOC.map(([n,u,sub,icn])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${icn}<span>${n}</span></a>`).join('')}</div>`:''}${x.undo&&!x.used?`<div class="lk"><button onclick="asUndo(${i})">${ic('undo')} ${t('undo')}</button></div>`:''}</div>`).join('')}</div><div class="chips">${ASQ.map((c,i)=>`<button class="chip sug" onclick="asQuick(${i})">${esc(c)}</button>`).join('')}</div><div class="row" style="border:0"><input id="as_in" placeholder="${t('asPh')}" value="${esc(keep)}" onkeydown="if(event.key==='Enter')asSend()"><button class="btn s" onclick="asSend()" aria-label="send">${ic('send','flip')}</button></div><button class="btn s" style="margin-top:6px" onclick="copyPrompt()">${ic('copy')} ${t('copyPrompt')}</button>`);
+ openSheet0(`<div class="gh"><span class="gi">${ic('spark')}</span><b>${t('assistant')}</b></div><div class="chat" id="chat">${CH.map((x,i)=>`<div class="msg ${x.r}">${esc(x.m)}${x.links?`<div class="lk">${SOC.map(([n,u,sub,icn])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${icn}<span>${n}</span></a>`).join('')}</div>`:''}${x.undo&&!x.used?`<div class="lk"><button onclick="asUndo(${i})">${ic('undo')} ${t('undo')}</button></div>`:''}</div>`).join('')}</div><div class="chips">${ASQ.map((c,i)=>`<button class="chip sug" onclick="asQuick(${i})">${esc(c)}</button>`).join('')}</div><div class="row" style="border:0"><input id="as_in" placeholder="${t('asPh')}" value="${esc(keep)}" onkeydown="if(event.key==='Enter')asSend()"><button class="btn s" onclick="asSend()" aria-label="send">${ic('send','flip')}</button></div>`);
  const c=el('chat');c.scrollTop=c.scrollHeight}
 function asSend(){const i=el('as_in'),v=i.value.trim();if(!v)return;CH.push({r:'u',m:v});i.value='';drawAssist();
  Promise.resolve().then(()=>runCmd(v)).catch(()=>ta('_a_unk')).then(r=>{const o=typeof r==='string'?{m:r}:r;CH.push({r:'b',...o});drawAssist();const n=el('as_in');if(n)n.focus()})}
 function asQuick(i){el('as_in').value=ASQ[i];asSend()}
 function asUndo(i){const x=CH[i];if(!x||!x.undo||x.used)return;x.undo();x.used=true;CH.push({r:'b',m:ta('_a_undone')});drawAssist()}
-function copyPrompt(){
- const inp=el('as_in').value.trim()||LASTU||'(describe the change you want)';
- const txt=`I have a single-file web app, index.html (Money / Taka Tracker): plain HTML + CSS + JavaScript, no backend, data in localStorage (key ${KEYS.cur}), Bangla / English / Hindi / Urdu with RTL, totals computed in one calc() function, wallets/sources, monthly budgets, JSON backup, and a one-page receipt. It is a personal budgeting tool, not a banking or payment app.\n\nPlease change it as follows: ${inp}\n\nKeep every existing feature, keep old saved data loading correctly (migrate if the format changes), stay a single file with no dependencies other than Google Fonts, and return the complete updated index.html.`;
- let ok=false;try{navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),()=>{});ok=true}catch(e){}
- if(!ok){el('as_in').value=txt;el('as_in').select()}
-}
 function go(v){view=v;render()}
 function render(){
- applyLang();
+ const SY=window.scrollY||0;applyLang();
  el('app').innerHTML={home:vHome,log:vLog,budget:vBudget,wallets:vWallets,settings:vSettings,report:vReport}[view]();
  const T=(v,i)=>`<button class="t ${view===v?'on':''}" onclick="go('${v}')"><span>${i}</span>${tl(v)}</button>`;
  el('nav').innerHTML=T('home',ic('home'))+T('log',ic('receipt'))+`<button class="fab" onclick="openSheet('expense')" aria-label="+">${ic('plus')}</button>`+T('budget',ic('target'))+T('wallets',ic('wallet'));
- window.scrollTo(0,0);
+ window.scrollTo(0,view===PV?SY:0);PV=view;
 }
 render();
 if(!S.onboarded)openOb();
